@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FoiaSoft — Independent iOS Apps</title>
+    <meta name="description" content="Independent iOS apps designed with clarity, purpose and care.">
+    <style>
+        :root {
+            --ink: #17243a;
+            --sub: #657287;
+            --blue: #254fc7;
+            --blue2: #3e68dd;
+            --paper: #f8f7f4;
+            --white: #fff;
+            --line: #e6e5e1;
+            --navy: #17243a;
+            --mint: #dceee7;
+            --radius: 24px
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.55
+        }
+
+        .wrap {
+            width: min(1160px, calc(100% - 48px));
+            margin: auto
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        header {
+            height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            letter-spacing: -.07em;
+            font-weight: 850
+        }
+
+        .logo i {
+            color: var(--blue);
+            font-style: normal
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            font-size: .94rem;
+            color: var(--sub)
+        }
+
+        nav a:hover {
+            color: var(--blue)
+        }
+
+        .lang {
+            background: transparent;
+            border: 1px solid #d5d9df;
+            border-radius: 999px;
+            padding: 8px 13px;
+            font: inherit;
+            color: var(--ink);
+            cursor: pointer
+        }
+
+        .hero {
+            padding: 82px 0 76px;
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 55px;
+            align-items: center
+        }
+
+        .eyebrow {
+            font-size: .76rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: var(--blue)
+        }
+
+        h1 {
+            font-size: clamp(3.2rem, 6vw, 5.4rem);
+            line-height: 1.01;
+            letter-spacing: -.075em;
+            margin: 19px 0 23px;
+            font-weight: 780
+        }
+
+        h1 em {
+            font-style: normal;
+            color: var(--blue)
+        }
+
+        .heroText {
+            font-size: 1.17rem;
+            max-width: 530px;
+            color: var(--sub)
+        }
+
+        .btn {
+            display: inline-flex;
+            background: var(--blue);
+            color: white;
+            padding: 13px 20px;
+            border-radius: 999px;
+            font-weight: 750;
+            margin-top: 24px;
+            box-shadow: 0 9px 22px #254fc72a
+        }
+
+        .btn:hover {
+            background: var(--blue2)
+        }
+
+        .contact .btn {
+            min-width: 200px;
+            display: inline-flex;
+            justify-content: center;
+            gap: 32px
+        }
+
+        .art {
+            height: 405px;
+            border-radius: 34px;
+            background: #e8edf7;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .art .orb {
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: #eef1f5;
+            right: -70px;
+            top: -60px;
+            opacity: .85
+        }
+
+        .tile {
+            position: absolute;
+            width: 154px;
+            height: 154px;
+            border-radius: 35px;
+            overflow: hidden;
+            box-shadow: 0 22px 50px #12274a25;
+            border: 1px solid #ffffff80;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 54px
+        }
+
+        .tile.t1 {
+            background: linear-gradient(145deg, #172e67, #648eff);
+            top: 45px;
+            right: 75px
+        }
+
+        .tile.t2 {
+            background: linear-gradient(145deg, #12343a, #66b6a1);
+            right: 60px;
+            top: 80px
+        }
+
+        .tile.t3 {
+            background: linear-gradient(145deg, #394a70, #9eb8db);
+            left: 100px;
+            bottom: 60px
+        }
+
+        .tile.t4 {
+            background: linear-gradient(145deg, #d86d31, #f3bd72);
+            top: 63px;
+            left: 63px
+        }
+
+        .tile.t5 {
+            background: linear-gradient(145deg, #17243a, #648eff);
+            bottom: 45px;
+            left: 50%;
+            transform: translateX(-50%)
+        }
+
+        .tile.t1 img { transform: none; }
+        .tile.t2 img { transform: none; }
+        .tile.t3 img { transform: none; }
+        .tile.t4 img { transform: none; }
+        .tile.t5 img { transform: none; }
+
+        .section {
+            padding: 66px 0
+        }
+
+        .headrow {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 32px
+        }
+
+        .headrow h2 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: -.065em
+        }
+
+        .headrow p {
+            max-width: 470px;
+            color: var(--sub);
+            margin: 0
+        }
+
+        .feature {
+            background: var(--navy);
+            color: white;
+            border-radius: 32px;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 26px;
+            overflow: hidden
+        }
+
+        .feature .eyebrow {
+            color: #9cb9ff
+        }
+
+        .feature h2 {
+            font-size: 2.7rem;
+            line-height: 1.05;
+            letter-spacing: -.06em;
+            margin: 14px 0
+        }
+
+        .feature p {
+            color: #c6d0df;
+            max-width: 480px
+        }
+
+        .feature .btn {
+            background: white;
+            color: var(--navy);
+            box-shadow: none
+        }
+
+        .phoneStage {
+            height: 300px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px
+        }
+
+        .appcard {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 25px;
+            padding: 25px;
+            min-height: 250px;
+            transition: .2s
+        }
+
+        .appcard-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer
+        }
+
+        .appcard-link:focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 2px;
+            border-radius: 25px
+        }
+
+        .appcard-link:hover .appcard {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 40px #17243a0d;
+            border-color: var(--blue)
+        }
+
+        .apphead {
+            display: flex;
+            gap: 15px;
+            align-items: center
+        }
+
+        .iconbox {
+            height: 68px;
+            width: 68px;
+            border-radius: 20px;
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 29px;
+            flex-shrink: 0;
+            box-shadow: 0 9px 18px #00000014;
+            overflow: hidden
+        }
+
+        .run {
+            background: linear-gradient(145deg, #16429c, #79a8ff)
+        }
+
+        .voice {
+            background: linear-gradient(145deg, #13383d, #67b7a3)
+        }
+
+        .dof {
+            background: linear-gradient(145deg, #304b72, #a9c2e0)
+        }
+
+        .nd {
+            background: linear-gradient(145deg, #d56b32, #f5c274)
+        }
+
+        .health {
+            background: linear-gradient(145deg, #34745e, #94d3b0)
+        }
+
+        .exif {
+            background: linear-gradient(145deg, #7350b3, #c4a4e8)
+        }
+
+        .appcard h3 {
+            margin: 0;
+            font-size: 1.08rem;
+            letter-spacing: -.025em
+        }
+
+        .category {
+            color: #8792a2;
+            font-size: .78rem;
+            margin-top: 2px
+        }
+
+        .appcard p {
+            color: var(--sub);
+            font-size: .94rem;
+            margin: 18px 0
+        }
+
+        .appcard .learn {
+            font-weight: 750;
+            color: var(--blue);
+            font-size: .92rem
+        }
+
+
+
+        footer {
+            padding: 32px 0 40px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            color: #788496;
+            font-size: .9rem
+        }
+
+        @media(max-width:850px) {
+            nav .links {
+                display: none
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 55px
+            }
+
+            .art {
+                height: 350px
+            }
+
+            .phoneStage {
+                height: 250px
+            }
+
+            .feature {
+                grid-template-columns: 1fr
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:580px) {
+            .wrap {
+                width: calc(100% - 34px)
+            }
+
+            header {
+                height: 72px
+            }
+
+            .hero {
+                padding: 48px 0
+            }
+
+            .art {
+                height: 290px
+            }
+
+            .phoneStage {
+                height: 200px
+            }
+
+            .tile {
+                width: 120px;
+                height: 120px;
+                border-radius: 28px;
+                font-size: 42px
+            }
+
+            .tile.t1 {
+                top: 40px;
+                right: 48px
+            }
+
+            .tile.t2 {
+                right: 32px;
+                top: 55px
+            }
+
+            .tile.t3 {
+                left: 58px;
+                bottom: 38px
+            }
+
+            .tile.t4 {
+                top: 40px;
+                left: 35px
+            }
+
+            .tile.t5 {
+                bottom: 30px;
+                left: 50%;
+                transform: translateX(-50%)
+            }
+
+            .tile.t1 img { transform: none; }
+            .tile.t2 img { transform: none; }
+            .tile.t3 img { transform: none; }
+            .tile.t4 img { transform: none; }
+            .tile.t5 img { transform: none; }
+
+            .headrow {
+                display: block
+            }
+
+            .headrow p {
+                margin-top: 12px
+            }
+
+            .headrow h2 {
+                font-size: 2.15rem
+            }
+
+            .feature {
+                padding: 26px;
+                gap: 20px
+            }
+
+            .feature h2 {
+                font-size: 2.2rem
+            }
+
+            .cards {
+                grid-template-columns: 1fr
+            }
+
+            .appcard {
+                padding: 16px;
+                min-height: 180px
+            }
+
+            footer {
+                flex-direction: column
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="includes/about-contact.css">
+</head>
+
+<body>
+    <header class="wrap"><a class="logo" href="#">Foia<i>Soft</i></a>
+        <nav><span class="links"><a href="#apps" data-t="navApps">Apps</a>&nbsp;&nbsp;&nbsp; <a href="#about"
+                    data-t="navAbout">About</a>&nbsp;&nbsp;&nbsp; <a href="#contact"
+                    data-t="navContact">Contact</a></span><button class="lang" id="lang">IT 🇮🇹</button></nav>
+    </header>
+    <main>
+        <section class="wrap hero">
+            <div>
+                <div class="eyebrow" data-t="kicker">Independent iOS development</div>
+                <h1 data-t="headline">Tools for the<br><em>things that matter.</em></h1>
+                <p class="heroText" data-t="intro">Thoughtfully designed apps that make everyday tasks easier. Focused,
+                    practical and made with care.</p><a class="btn" href="#apps" data-t="cta">Explore FoiaSoft apps
+                    ↗</a>
+            </div>
+            <div class="art">
+                <div class="orb"></div>
+                <img src="assets/foiasoft-apps.png" alt="FoiaSoft app icons" style="width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1">
+            </div>
+        </section>
+        <section class="wrap">
+            <div class="feature">
+                <div>
+                    <div class="eyebrow" data-t="featured">Featured app</div>
+                    <h2>VoiceSafe</h2>
+                    <p data-t="featureText">Capture conversations, transcribe and bookmark the moments that matter. Your
+                        audio and transcripts stay on your device.</p><a class="btn" href="#apps"
+                        data-t="featureCta">Discover VoiceSafe ↗</a>
+                </div>
+                <div class="phoneStage">
+                    <img src="assets/VoiceSafe/VoiceSafe_feat.png" alt="VoiceSafe screenshot" style="width:100%;height:100%;object-fit:cover;display:block">
+                </div>
+            </div>
+        </section>
+        <section class="wrap section" id="apps">
+            <div class="headrow">
+                <h2 data-t="appsTitle">Made for everyday use.</h2>
+                <p data-t="appsIntro">A collection of focused tools, each designed to do one thing well.</p>
+            </div>
+            <div class="cards">
+                <a href="#" class="appcard-link">
+                <article class="appcard">
+                    <div class="apphead">
+                        <div class="iconbox run"><img src="assets/Personal_best_running/PBR_icon.png" alt="Personal Best Running icon" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+                        <div>
+                            <h3>Personal Best Running</h3>
+                            <div class="category">iPhone · Running</div>
+                        </div>
+                    </div>
+                    <p data-t="running">Training plans built around your race goal, with structured workouts and a clear
+                        progression.</p>
+                </article>
+                </a>
+                <a href="#apps" class="appcard-link">
+                <article class="appcard">
+                    <div class="apphead">
+                        <div class="iconbox voice"><img src="assets/VoiceSafe/VoiceSafe_icon.png" alt="VoiceSafe icon" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+                        <div>
+                            <h3>VoiceSafe</h3>
+                            <div class="category">iPhone · Recording</div>
+                        </div>
+                    </div>
+                    <p data-t="voice">Record, transcribe and organize audio privately. Your content never leaves your
+                        device.</p>
+                </article>
+                </a>
+                <a href="apps/depth-of-field-master.html" class="appcard-link">
+                <article class="appcard">
+                    <div class="apphead">
+                        <div class="iconbox dof"><img src="assets/Depth_of_Field_Master/DOF_icon.png" alt="Depth of Field Master icon" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+                        <div>
+                            <h3>Depth of Field Master</h3>
+                            <div class="category">iPhone · Photography</div>
+                        </div>
+                    </div>
+                    <p data-t="dof">Explore depth of field with precise camera, lens, aperture and distance
+                        calculations.</p>
+                </article>
+                </a>
+                <a href="#" class="appcard-link">
+                <article class="appcard">
+                    <div class="apphead">
+                        <div class="iconbox nd"><img src="assets/ND_slow_shutter/NDSS_icon.png" alt="ND Slow Shutter icon" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+                        <div>
+                            <h3>ND Slow Shutter</h3>
+                            <div class="category">iPhone · Photography</div>
+                        </div>
+                    </div>
+                    <p data-t="nd">Calculate long exposure times with neutral density filters, quickly and intuitively.
+                    </p>
+                </article>
+                </a>
+                <a href="#" class="appcard-link">
+                <article class="appcard">
+                    <div class="apphead">
+                        <div class="iconbox health"><img src="assets/Health_ToGo/HTG_icon.png" alt="Health ToGo icon" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+                        <div>
+                            <h3>Health ToGo</h3>
+                            <div class="category">iPhone · Health data</div>
+                        </div>
+                    </div>
+                    <p data-t="health">A convenient way to view, analyze and export your health data.</p>
+                </article>
+                </a>
+            </div>
+        </section>
+    <div id="shared-sections"></div>
+    </main>
+    <footer class="wrap"><span>© FoiaSoft</span><span data-t="footer">Independent iOS apps · Privacy · Support</span>
+    </footer>
+    <script src="includes/i18n-about-contact.js"></script>
+    <script>
+        const T = {
+            en: { navApps: "Apps", navAbout: "About", navContact: "Contact", kicker: "Independent iOS development", headline: "Tools for the<br><em>things that matter.</em>", intro: "Thoughtfully designed apps that make everyday tasks easier. Focused, practical and made with care.", cta: "Explore FoiaSoft apps ↗", featured: "Featured app", featureText: "Capture conversations, transcribe and bookmark the moments that matter. Your audio and transcripts stay on your device.", featureCta: "Discover VoiceSafe ↗", appsTitle: "Made for everyday use.", appsIntro: "A collection of focused tools, each designed to do one thing well.", running: "Training plans built around your race goal, with structured workouts and a clear progression.", voice: "Record, transcribe and organize audio privately. Your content never leaves your device.", dof: "Explore depth of field with precise camera, lens, aperture and distance calculations.", nd: "Calculate long exposure times with neutral density filters, quickly and intuitively.", health: "A convenient way to view, analyze and export your health data.",             exif: "Inspect image metadata and EXIF information with a focused Mac utility.", learn: "Explore app ↗", footer: "Independent iOS apps · Privacy · Support" },
+            it: { navApps: "App", navAbout: "Approccio", navContact: "Contatti", kicker: "Sviluppo iOS indipendente", headline: "Strumenti per<br><em>ciò che conta.</em>", intro: "App progettate con cura per semplificare le attività quotidiane. Essenziali, pratiche e intuitive.", cta: "Scopri le app FoiaSoft ↗", featured: "App in evidenza", featureText: "Registra, trascrivi e segna i momenti importanti. Audio e trascrizioni rimangono sul tuo dispositivo.", featureCta: "Scopri VoiceSafe ↗", appsTitle: "Pensate per ogni giorno.", appsIntro: "Una raccolta di strumenti mirati, ciascuno progettato per fare bene una cosa.", running: "Piani di allenamento costruiti sul tuo obiettivo, con sessioni strutturate e progressione chiara.", voice: "Registra, trascrivi e organizza l'audio in privato. I tuoi contenuti non lasciano il dispositivo.", dof: "Calcola la profondità di campo con precisione, in base a fotocamera, focale, diaframma e distanza.", nd: "Calcola rapidamente e con semplicità i tempi di lunga esposizione con filtri ND.", health: "Un modo pratico per consultare, analizzare ed esportare i tuoi dati sanitari.",             exif: "Consulta metadati e informazioni EXIF delle immagini con una utility per Mac essenziale.", learn: "Scopri l'app ↗",             footer: "App iOS indipendenti · Privacy · Supporto" }
+        };
+        for (const lang of ["en", "it"]) { try { Object.assign(T[lang], T_ABOUT_CONTACT[lang]); } catch(e) {} }
+        const urlLang = new URLSearchParams(location.search).get('lang');
+        let lang = urlLang || localStorage.getItem('lang') || 'en';
+        function setLang(x) {
+          lang = x;
+          localStorage.setItem('lang', x);
+          document.documentElement.lang = x;
+          document.querySelectorAll('[data-t]').forEach(el => {
+            const k = el.dataset.t;
+            if (T[x] && T[x][k] !== undefined) el.innerHTML = T[x][k];
+          });
+          const btn = document.getElementById('lang');
+          if (btn) btn.textContent = x === 'en' ? 'IT 🇮🇹' : 'EN 🇬🇧';
+          document.querySelectorAll('a[href]').forEach(a => {
+            const h = a.getAttribute('href');
+            if (!h || h.startsWith('http') || h.startsWith('mailto:') || h.startsWith('#')) return;
+            let clean = h.replace(/[?&]lang=[^&]*/g, '').replace(/[?&]$/, '');
+            a.setAttribute('href', clean + (clean.includes('?') ? '&' : '?') + 'lang=' + x);
+          });
+        }
+        const btn = document.getElementById('lang');
+        if (btn) btn.onclick = () => {
+          const next = lang === 'en' ? 'it' : 'en';
+          setLang(next);
+          const u = location.href.replace(/[?&]lang=[^&]*/g, '').replace(/[?&]$/, '');
+          location.href = u + (u.includes('?') ? '&' : '?') + 'lang=' + next;
+        };
+        setLang(lang);
+
+        fetch('includes/about-contact.html')
+            .then(r => r.text())
+            .then(html => {
+              document.getElementById('shared-sections').innerHTML = html;
+              setLang(lang);
+            })
+            .catch(() => {});
+    </script>
+</body>
+
+</html>
