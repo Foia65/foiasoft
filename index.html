@@ -87,11 +87,15 @@
             cursor: pointer
         }
 
+        .nav-apps-mobile {
+            display: none
+        }
+
         .hero {
-            padding: 82px 0 76px;
+            padding: 64px 0 56px;
             display: grid;
-            grid-template-columns: 1.1fr .9fr;
-            gap: 55px;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
             align-items: center
         }
 
@@ -157,13 +161,13 @@
 
         .art .orb {
             position: absolute;
-            width: 420px;
-            height: 420px;
+            width: 340px;
+            height: 340px;
             border-radius: 50%;
             background: #eef1f5;
-            right: -70px;
-            top: -60px;
-            opacity: .85
+            right: -50px;
+            top: -40px;
+            opacity: .55
         }
 
         .tile {
@@ -222,6 +226,10 @@
             padding: 66px 0
         }
 
+        .about {
+            padding: 40px 0
+        }
+
         .headrow {
             display: flex;
             align-items: end;
@@ -246,7 +254,7 @@
             background: var(--navy);
             color: white;
             border-radius: 32px;
-            padding: 40px;
+            padding: 32px;
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 40px;
@@ -278,11 +286,18 @@
         }
 
         .phoneStage {
-            height: 300px;
+            height: auto;
+            max-height: 420px;
+            overflow: hidden;
+            border-radius: 20px;
             position: relative;
             display: flex;
             align-items: center;
             justify-content: center
+        }
+
+        .phoneStage img {
+            border-radius: 20px
         }
 
         .cards {
@@ -297,7 +312,8 @@
             border-radius: 25px;
             padding: 25px;
             min-height: 250px;
-            transition: .2s
+            transition: .2s;
+            position: relative
         }
 
         .appcard-link {
@@ -383,7 +399,17 @@
         .appcard .learn {
             font-weight: 750;
             color: var(--blue);
-            font-size: .92rem
+            font-size: .92rem;
+            position: absolute;
+            bottom: 25px;
+            right: 25px;
+            opacity: 0;
+            transition: opacity .2s;
+            pointer-events: none
+        }
+
+        .appcard-link:hover .appcard .learn {
+            opacity: 1
         }
 
 
@@ -401,6 +427,9 @@
             nav .links {
                 display: none
             }
+            .nav-apps-mobile {
+                display: block
+            }
 
             .hero {
                 grid-template-columns: 1fr;
@@ -412,7 +441,8 @@
             }
 
             .phoneStage {
-                height: 250px
+                height: auto;
+                max-height: 250px
             }
 
             .feature {
@@ -442,7 +472,8 @@
             }
 
             .phoneStage {
-                height: 200px
+                height: auto;
+                max-height: 200px
             }
 
             .tile {
@@ -514,6 +545,12 @@
                 min-height: 180px
             }
 
+            .aboutgrid {
+                display: flex;
+                flex-direction: column;
+                gap: 20px
+            }
+
             footer {
                 flex-direction: column
             }
@@ -526,7 +563,7 @@
     <header class="wrap"><a class="logo" href="#">Foia<i>Soft</i></a>
         <nav><span class="links"><a href="#apps" data-t="navApps">Apps</a>&nbsp;&nbsp;&nbsp; <a href="#about"
                     data-t="navAbout">About</a>&nbsp;&nbsp;&nbsp; <a href="#contact"
-                    data-t="navContact">Contact</a></span><button class="lang" id="lang">IT 🇮🇹</button></nav>
+                    data-t="navContact">Contact</a></span><a href="#apps" class="nav-apps-mobile" data-t="navApps">Apps ↗</a><button class="lang" id="lang">IT 🇮🇹</button></nav>
     </header>
     <main>
         <section class="wrap hero">
@@ -534,12 +571,11 @@
                 <div class="eyebrow" data-t="kicker">Independent iOS development</div>
                 <h1 data-t="headline">Tools for the<br><em>things that matter.</em></h1>
                 <p class="heroText" data-t="intro">Thoughtfully designed apps that make everyday tasks easier. Focused,
-                    practical and made with care.</p><a class="btn" href="#apps" data-t="cta">Explore FoiaSoft apps
-                    ↗</a>
+                    practical and made with care.</p>
             </div>
             <div class="art">
                 <div class="orb"></div>
-                <img src="assets/foiasoft-apps.png" alt="FoiaSoft app icons" style="width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1">
+                <img src="assets/foiasoft-apps.png" alt="FoiaSoft app icons" style="width:100%;height:100%;object-fit:contain;display:block;position:relative;z-index:1">
             </div>
         </section>
         <section class="wrap">
@@ -548,11 +584,11 @@
                     <div class="eyebrow" data-t="featured">Featured app</div>
                     <h2>VoiceSafe</h2>
                     <p data-t="featureText">Capture conversations, transcribe and bookmark the moments that matter. Your
-                        audio and transcripts stay on your device.</p><a class="btn" href="#apps"
+                        audio and transcripts stay on your device.</p>                <a class="btn" href="apps/voicesafe.html"
                         data-t="featureCta">Discover VoiceSafe ↗</a>
                 </div>
                 <div class="phoneStage">
-                    <img src="assets/VoiceSafe/VoiceSafe_feat.png" alt="VoiceSafe screenshot" style="width:100%;height:100%;object-fit:cover;display:block">
+                <img src="assets/VoiceSafe/VoiceSafe_feat.png" alt="VoiceSafe screenshot" style="width:auto;max-width:100%;height:auto;max-height:420px;display:block;border-radius:20px">
                 </div>
             </div>
         </section>
@@ -562,7 +598,7 @@
                 <p data-t="appsIntro">A collection of focused tools, each designed to do one thing well.</p>
             </div>
             <div class="cards">
-                <a href="#" class="appcard-link">
+                <a href="apps/personal-best-running.html" class="appcard-link">
                 <article class="appcard">
                     <div class="apphead">
                         <div class="iconbox run"><img src="assets/Personal_best_running/PBR_icon.png" alt="Personal Best Running icon" style="width:100%;height:100%;object-fit:cover;display:block"></div>
@@ -573,9 +609,10 @@
                     </div>
                     <p data-t="running">Training plans built around your race goal, with structured workouts and a clear
                         progression.</p>
+                    <span class="learn" data-t="learn">Explore app ↗</span>
                 </article>
                 </a>
-                <a href="#apps" class="appcard-link">
+                <a href="apps/voicesafe.html" class="appcard-link">
                 <article class="appcard">
                     <div class="apphead">
                         <div class="iconbox voice"><img src="assets/VoiceSafe/VoiceSafe_icon.png" alt="VoiceSafe icon" style="width:100%;height:100%;object-fit:cover;display:block"></div>
@@ -586,6 +623,7 @@
                     </div>
                     <p data-t="voice">Record, transcribe and organize audio privately. Your content never leaves your
                         device.</p>
+                    <span class="learn" data-t="learn">Explore app ↗</span>
                 </article>
                 </a>
                 <a href="apps/depth-of-field-master.html" class="appcard-link">
@@ -599,9 +637,10 @@
                     </div>
                     <p data-t="dof">Explore depth of field with precise camera, lens, aperture and distance
                         calculations.</p>
+                    <span class="learn" data-t="learn">Explore app ↗</span>
                 </article>
                 </a>
-                <a href="#" class="appcard-link">
+                <a href="apps/nd-slow-shutter.html" class="appcard-link">
                 <article class="appcard">
                     <div class="apphead">
                         <div class="iconbox nd"><img src="assets/ND_slow_shutter/NDSS_icon.png" alt="ND Slow Shutter icon" style="width:100%;height:100%;object-fit:cover;display:block"></div>
@@ -612,9 +651,10 @@
                     </div>
                     <p data-t="nd">Calculate long exposure times with neutral density filters, quickly and intuitively.
                     </p>
+                    <span class="learn" data-t="learn">Explore app ↗</span>
                 </article>
                 </a>
-                <a href="#" class="appcard-link">
+                <a href="apps/health-to-go.html" class="appcard-link">
                 <article class="appcard">
                     <div class="apphead">
                         <div class="iconbox health"><img src="assets/Health_ToGo/HTG_icon.png" alt="Health ToGo icon" style="width:100%;height:100%;object-fit:cover;display:block"></div>
@@ -624,6 +664,7 @@
                         </div>
                     </div>
                     <p data-t="health">A convenient way to view, analyze and export your health data.</p>
+                    <span class="learn" data-t="learn">Explore app ↗</span>
                 </article>
                 </a>
             </div>
