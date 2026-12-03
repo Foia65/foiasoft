@@ -25,3 +25,44 @@ const T_ABOUT_CONTACT = {
     contactBtn: "✉️ Fatti sentire",
   }
 };
+
+/**
+ * Fetch an HTML fragment, rewrite resource URLs relative to the fragment's
+ * own location (response.url), and inject into a container.
+ *
+ * Only rewrites src on img/source/script and href on link[rel="stylesheet"].
+ * Preserves href on <a> (handled by setLang) and skips absolute, fragment-only,
+ * and special-scheme URLs.
+ */
+function loadFragment(url, containerId) {
+  return fetch(url)
+    .then(response => {
+      const base = response.url || url;
+      return response.text().then(text => ({ text, base }));
+    })
+    .then(({ text, base }) => {
+      const baseUrl = new URL(base);
+      const doc = new DOMParser().parseFromString(text, 'text/html');
+
+      const skip = /^(https?:|mailto:|tel:|data:)/i;
+
+      doc.querySelectorAll('img[src], source[src], script[src], link[rel="stylesheet"][href]').forEach(el => {
+        const attr = el.tagName === 'LINK' ? 'href' : 'src';
+        const value = el.getAttribute(attr);
+        if (!value || value.startsWith('#') || skip.test(value)) return;
+        try {
+          el.setAttribute(attr, new URL(value, baseUrl).href);
+        } catch (e) {
+          // leave attribute unchanged on invalid URL
+        }
+      });
+
+      const container = document.getElementById(containerId);
+      if (!container) throw new Error('Fragment container not found: ' + containerId);
+      container.innerHTML = doc.body.innerHTML;
+    })
+    .catch(err => {
+      console.error('Failed to load fragment "' + url + '":', err);
+      throw err;
+    });
+}

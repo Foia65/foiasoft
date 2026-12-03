@@ -705,13 +705,9 @@
             }
         }, { passive: true });
 
-        fetch('../includes/about-contact.html')
-            .then(r => r.text())
-            .then(html => {
-              document.getElementById('shared-sections').innerHTML = html;
-              setLang(lang);
-            })
-            .catch(() => {});
+        loadFragment('../includes/about-contact.html', 'shared-sections').then(() => setLang(lang)).catch(err => {
+          console.error('Failed to load about-contact fragment:', err);
+        });
     </script>
 </body>
 
