@@ -6,6 +6,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Depth of Field Master — FoiaSoft</title>
     <meta name="description" content="Explore depth of field with precise camera, lens, aperture and distance calculations.">
+
+    <!-- Safari on iPhone/iPad: native "Open in App Store" banner -->
+    <meta name="apple-itunes-app" content="app-id=6746701993">
+
+    <!-- Open Graph / Twitter. Crawlers don't run JS, so these stay static and English.
+         Replace YOUR-DOMAIN.com with the real domain (3 occurrences) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="FoiaSoft">
+    <meta property="og:title" content="Depth of Field Master — FoiaSoft">
+    <meta property="og:description" content="Explore depth of field with precise camera, lens, aperture and distance calculations.">
+    <meta property="og:url" content="https://YOUR-DOMAIN.com/apps/depth-of-field-master.html">
+    <meta property="og:image" content="https://YOUR-DOMAIN.com/assets/Depth_of_Field_Master/DOF_head.png">
+    <meta property="og:image:alt" content="Depth of Field Master header">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="it_IT">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Depth of Field Master — FoiaSoft">
+    <meta name="twitter:description" content="Explore depth of field with precise camera, lens, aperture and distance calculations.">
+    <meta name="twitter:image" content="https://YOUR-DOMAIN.com/assets/Depth_of_Field_Master/DOF_head.png">
     <style>
         :root {
             --ink: #17243a;
@@ -102,6 +121,7 @@
         .headrow h2 {
             margin: 0;
             font-size: 2.5rem;
+            line-height: 1.01;
             letter-spacing: -.065em
         }
 
@@ -411,6 +431,165 @@
 
 
 
+        /* Key facts, use cases, languages, closing CTA */
+        .section.facts-sec { padding: 0 0 40px }
+
+        .facts {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px
+        }
+
+        .fact {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 20px 22px
+        }
+
+        .fact b {
+            display: block;
+            font-size: 1.7rem;
+            line-height: 1.15;
+            letter-spacing: -.04em;
+            color: var(--blue)
+        }
+
+        .fact span {
+            display: block;
+            margin-top: 4px;
+            font-size: .88rem;
+            color: var(--sub)
+        }
+
+        .usecases {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px
+        }
+
+        .usecase {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 20px
+        }
+
+        .usecase-head {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .usecase .ico {
+            width: 84px;
+            height: 84px;
+            flex-shrink: 0;
+            object-fit: cover;
+            border-radius: 14px
+        }
+
+        .usecase h3 {
+            margin: 0;
+            font-size: 1.15rem;
+            letter-spacing: -.02em
+        }
+
+        .usecase p {
+            margin: 12px 0 0;
+            color: var(--sub);
+            font-size: .94rem
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .chip {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 10px 18px;
+            font-weight: 650
+        }
+
+        .langnote {
+            margin: 18px 0 0;
+            color: var(--sub);
+            font-size: .9rem
+        }
+
+        .cta-band {
+            text-align: center;
+            background: var(--mint);
+            border-radius: 30px;
+            padding: 48px 24px
+        }
+
+        .cta-band h2 {
+            margin: 0 0 12px;
+            font-size: 2.2rem;
+            line-height: 1.01;
+            letter-spacing: -.06em
+        }
+
+        .cta-band p {
+            margin: 0;
+            color: var(--sub)
+        }
+
+        .cta-band .download-row {
+            justify-content: center;
+            margin-top: 22px
+        }
+
+        @media(max-width:1000px) {
+
+            .facts,
+            .usecases {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:580px) {
+
+            .facts {
+                gap: 10px
+            }
+
+            .fact {
+                padding: 16px
+            }
+
+            .fact b {
+                font-size: 1.4rem
+            }
+
+            .usecases {
+                grid-template-columns: 1fr
+            }
+
+            .usecase .ico {
+                width: 66px;
+                height: 66px;
+                border-radius: 12px
+            }
+
+            .chip {
+                padding: 8px 14px
+            }
+
+            .cta-band {
+                padding: 32px 18px
+            }
+
+            .cta-band h2 {
+                font-size: 1.8rem
+            }
+        }
+
         footer {
             padding: 32px 0 40px;
             display: flex;
@@ -465,7 +644,64 @@
             }
 
             .screenshotstrip {
-                padding: 0 40px 8px
+                padding: 0 16px 12px 16px;
+                gap: 12px;
+                touch-action: pan-x
+            }
+
+            .screenshotstrip figure {
+                width: 76vw;
+                scroll-snap-align: start;
+                opacity: 1;
+                transform: none;
+                position: relative;
+                cursor: pointer;
+                box-shadow: 0 10px 24px #00000015
+            }
+
+            .screenshotstrip figure.featured {
+                opacity: 1;
+                transform: none;
+                box-shadow: 0 14px 30px #00000020
+            }
+
+            .tap-badge {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                width: 26px;
+                height: 26px;
+                background: rgba(0, 0, 0, .55);
+                color: #fff;
+                border-radius: 50%;
+                font-size: 1rem;
+                line-height: 1;
+                display: grid;
+                place-items: center;
+                pointer-events: none;
+                font-weight: 700
+            }
+
+            .strip-dots {
+                display: flex;
+                gap: 8px;
+                justify-content: center;
+                margin-top: 10px;
+                padding-bottom: 4px
+            }
+
+            .strip-dots .dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: #c7d2de;
+                cursor: pointer;
+                transition: background .2s, transform .2s
+            }
+
+            .strip-dots .dot.active {
+                background: var(--blue);
+                transform: scale(1.3)
             }
 
             .section {
@@ -533,53 +769,66 @@
     </header>
     <main>
         <section class="wrap section hero-banner">
-            <img src="../assets/Depth_of_Field_Master/DOF_head.png" alt="Depth of Field Master header">
+            <img src="../assets/Depth_of_Field_Master/DOF_head.png" alt="Depth of Field Master header" data-alt="altHead">
         </section>
         <section class="wrap section">
 <div class="app-hero">
     <div class="app-hero-media">
-        <img src="../assets/Depth_of_Field_Master/DOF_feat.png" alt="Depth of Field Master hero">
+        <img src="../assets/Depth_of_Field_Master/DOF_feat.png" alt="Depth of Field Master hero" data-alt="altHero">
     </div>
     <div>
         <div class="eyebrow" data-t="dofKicker">TAKE CONTROL OF YOUR FOCUS</div>
         <h1 data-t="dofTitle">Depth of Field Master</h1>
         <div class="category" data-t="dofCategory">iPhone · Photography</div>
         <div class="app-hero-media-mobile">
-            <img src="../assets/Depth_of_Field_Master/DOF_feat.png" alt="Depth of Field Master hero">
+            <img src="../assets/Depth_of_Field_Master/DOF_feat.png" alt="Depth of Field Master hero" data-alt="altHero">
         </div>
         <p data-t="dofDesc1">Depth of Field Master is an essential tool for photographers who want precise control over focus and depth of field.</p>
         <p data-t="dofDesc2">Simply select your camera's sensor type, focal length, aperture, and subject distance to instantly calculate the near and far focus limits, total depth of field, and the distribution of sharpness in front of and behind your subject.</p>
         <p data-t="dofDesc3">Whether you're shooting landscapes, portraits, macro, or wildlife, Depth of Field Master helps you make informed creative decisions before pressing the shutter.</p>
         <div class="download-row">
-            <a href="https://apps.apple.com/us/app/depth-of-field-master/id6746701993" target="_blank" rel="noopener"><img id="appStoreBadge" src="../assets/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" style="width:140px;height:auto;display:block;border-radius:18px"></a>
+            <a href="https://apps.apple.com/us/app/depth-of-field-master/id6746701993" target="_blank" rel="noopener"><img class="appStoreBadge" src="../assets/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" data-alt="altBadge" style="width:140px;height:auto;display:block;border-radius:18px"></a>
         </div>
     </div>
 </div>
         </section>
+        <section class="wrap section facts-sec">
+            <div class="facts">
+                <div class="fact"><b id="factOS"></b><span data-t="factOS">iPhone &amp; iPad</span></div>
+                <div class="fact"><b id="factCameras"></b><span data-t="factCameras">camera models</span></div>
+                <div class="fact"><b id="factLangs"></b><span data-t="factLangs">app languages</span></div>
+                <div class="fact"><b data-t="factFreeV">Free</b><span data-t="factFree">to download, with an optional premium upgrade</span></div>
+            </div>
+        </section>
         <section class="wrap section">
             <div class="headrow">
-                <h3 data-t="dofScreenshots">See Depth of Field Master in action</h3>
+                <h2 data-t="dofScreenshots">See Depth of Field Master in action</h2>
             </div>
             <div class="screenshotarea">
                 <button class="screenshotbtn prev" onclick="changeStrip(-1)" aria-label="Previous">‹</button>
                 <div class="screenshotstrip" id="screenshotstrip">
                     <figure class="featured" onclick="openLightbox(0)">
-                        <img src="../assets/Depth_of_Field_Master/DOF_screenshot_1.png" alt="Depth of Field Master screenshot 1">
+                        <img src="../assets/Depth_of_Field_Master/DOF_screenshot_1.webp" alt="Depth of Field Master screenshot: " data-alt="altShot" data-alt-cap="dofCaption1">
+                        <span class="tap-badge">⤢</span>
                         <figcaption data-t="dofCaption1">Clear and intuitive controls</figcaption>
                     </figure>
                     <figure onclick="openLightbox(1)">
-                        <img src="../assets/Depth_of_Field_Master/DOF_screenshot_2.png" alt="Depth of Field Master screenshot 2">
+                        <img src="../assets/Depth_of_Field_Master/DOF_screenshot_2.webp" alt="Depth of Field Master screenshot: " data-alt="altShot" data-alt-cap="dofCaption2">
+                        <span class="tap-badge">⤢</span>
                         <figcaption data-t="dofCaption2">Choose from over 250 camera models</figcaption>
                     </figure>
                     <figure onclick="openLightbox(2)">
-                        <img src="../assets/Depth_of_Field_Master/DOF_screenshot_3.png" alt="Depth of Field Master screenshot 3">
+                        <img src="../assets/Depth_of_Field_Master/DOF_screenshot_3.webp" alt="Depth of Field Master screenshot: " data-alt="altShot" data-alt-cap="dofCaption3">
+                        <span class="tap-badge">⤢</span>
                         <figcaption data-t="dofCaption3">Learn how to use the app</figcaption>
                     </figure>
                     <figure onclick="openLightbox(3)">
-                        <img src="../assets/Depth_of_Field_Master/DOF_screenshot_4.png" alt="Depth of Field Master screenshot 4">
+                        <img src="../assets/Depth_of_Field_Master/DOF_screenshot_4.webp" alt="Depth of Field Master screenshot: " data-alt="altShot" data-alt-cap="dofCaption4">
+                        <span class="tap-badge">⤢</span>
                         <figcaption data-t="dofCaption4">Detailed technical information</figcaption>
                     </figure>
                 </div>
+                <div class="strip-dots" id="stripDots"></div>
                 <button class="screenshotbtn next" onclick="changeStrip(1)" aria-label="Next">›</button>
             </div>
 
@@ -593,18 +842,107 @@
                 <button class="nav next" onclick="changeImage(1)" aria-label="Next">›</button>
             </div>
         </section>
+        <section class="wrap section">
+            <div class="headrow">
+                <h2 data-t="ucTitle">Made for every kind of shot</h2>
+                <p data-t="ucIntro">Know how much of the scene will be sharp before you press the shutter.</p>
+            </div>
+            <div class="usecases">
+                <div class="usecase"><div class="usecase-head"><img src="../assets/Depth_of_Field_Master/Landscape.jpeg.webp" alt="Landscape" class="ico"><h3 data-t="uc1t">Landscape</h3></div><p data-t="uc1d">Find the aperture and focus distance that keep foreground and background acceptably sharp.</p></div>
+                <div class="usecase"><div class="usecase-head"><img src="../assets/Depth_of_Field_Master/Portrait.jpeg.webp" alt="Portrait" class="ico"><h3 data-t="uc2t">Portrait</h3></div><p data-t="uc2d">See how much of your subject stays in focus at wide apertures, and how much blur you keep.</p></div>
+                <div class="usecase"><div class="usecase-head"><img src="../assets/Depth_of_Field_Master/Macro.jpeg.webp" alt="Macro" class="ico"><h3 data-t="uc3t">Macro</h3></div><p data-t="uc3d">At close range the sharp zone can be a few millimetres thin. Check it before you shoot.</p></div>
+                <div class="usecase"><div class="usecase-head"><img src="../assets/Depth_of_Field_Master/Wildlife.jpeg.webp" alt="Wildlife" class="ico"><h3 data-t="uc4t">Wildlife</h3></div><p data-t="uc4d">With long lenses and distant subjects, know how much of the animal will really be sharp.</p></div>
+            </div>
+        </section>
+        <section class="wrap section">
+            <div class="headrow">
+                <h2 data-t="langTitle">Speaks your language</h2>
+                <p data-t="langIntro">Depth of Field Master is available in these languages.</p>
+            </div>
+            <div class="chips" id="langChips"></div>
+        </section>
+        <section class="wrap section">
+            <div class="cta-band" style="background-color: #dceee7;">
+                <h2 data-t="ctaTitle">Ready to take control of your focus?</h2>
+                <p data-t="ctaText">Download Depth of Field Master for iPhone and iPad.</p>
+                <div class="download-row">
+                    <a href="https://apps.apple.com/us/app/depth-of-field-master/id6746701993" target="_blank" rel="noopener"><img class="appStoreBadge" src="../assets/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" data-alt="altBadge" style="width:140px;height:auto;display:block;border-radius:18px"></a>
+                </div>
+            </div>
+        </section>
     <div id="shared-sections"></div>
     </main>
-    <footer class="wrap"><span>© FoiaSoft</span><span data-t="footer">Independent iOS apps · Privacy · Support</span>
+    <footer class="wrap"><span style="margin-top: 0; margin-right: auto; margin-bottom: 0; margin-left: auto;">© 2026 FoiaSoft</span>
     </footer>
     <script src="../includes/i18n-about-contact.js"></script>
     <script>
+        // ---- Single source of truth: edit here when the app changes ----
+        const APP_FACTS = {
+            minIOS: "16.6",
+            cameras: 250,
+            // Native names, in the order shown on the page
+            languages: [
+                { code: "en", name: "English" },
+                { code: "zh-Hans", name: "简体中文" },
+                { code: "fr", name: "Français" },
+                { code: "de", name: "Deutsch" },
+                { code: "it", name: "Italiano" },
+                { code: "ja", name: "日本語" },
+                { code: "pt", name: "Português" },
+                { code: "es", name: "Español" }
+            ]
+        };
+        // Replaces {minIOS}, {cameras} ... inside translated strings
+        const fill = str => str.replace(/\{(\w+)\}/g, (m, k) => APP_FACTS[k] ?? m);
+
+        // SoftwareApplication structured data, built from APP_FACTS so nothing is duplicated.
+        (function () {
+            const abs = p => new URL(p, location.href).href;
+            const ld = {
+                "@context": "https://schema.org",
+                "@type": "SoftwareApplication",
+                name: "Depth of Field Master",
+                description: "Explore depth of field with precise camera, lens, aperture and distance calculations.",
+                applicationCategory: "MultimediaApplication",
+                operatingSystem: "iOS " + APP_FACTS.minIOS + " or later",
+                url: "https://apps.apple.com/us/app/depth-of-field-master/id6746701993",
+                downloadUrl: "https://apps.apple.com/us/app/depth-of-field-master/id6746701993",
+                image: abs("../assets/Depth_of_Field_Master/DOF_icon.png"),
+                screenshot: [1, 2, 3, 4].map(n => abs("../assets/Depth_of_Field_Master/DOF_screenshot_" + n + ".webp")),
+                inLanguage: APP_FACTS.languages.map(l => l.code),
+                author: { "@type": "Organization", name: "FoiaSoft" },
+                offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
+            };
+            const tag = document.createElement("script");
+            tag.type = "application/ld+json";
+            tag.textContent = JSON.stringify(ld);
+            document.head.appendChild(tag);
+        })();
+
         const T = {
             en: { navApps: "Apps", navAbout: "About", navContact: "Contact", kicker: "Independent iOS development", headline: "Tools for the<br><em>things that matter.</em>", intro: "Thoughtfully designed apps that make everyday tasks easier. Focused, practical and made with care.", cta: "Explore FoiaSoft apps ↗", featured: "Featured app", featureText: "Capture conversations, transcribe and bookmark the moments that matter. Your audio and transcripts stay on your device.", featureCta: "Discover VoiceSafe ↗", appsTitle: "Made for everyday use.", appsIntro: "A collection of focused tools, each designed to do one thing well.", running: "Training plans built around your race goal, with structured workouts and a clear progression.", voice: "Record, transcribe and organize audio privately. Your content never leaves your device.", dof: "Explore depth of field with precise camera, lens, aperture and distance calculations.", nd: "Calculate long exposure times with neutral density filters, quickly and intuitively.", health: "A convenient way to view, analyze and export your health data.",             exif: "Inspect image metadata and EXIF information with a focused Mac utility.", learn: "Explore app ↗", dofKicker: "TAKE CONTROL OF YOUR FOCUS", dofTitle: "Depth of Field Master", dofCategory: "iPhone · Photography", dofDesc1: "Depth of Field Master is an essential tool for photographers who want precise control over focus and depth of field.", dofDesc2: "Simply select your camera's sensor type, focal length, aperture, and subject distance to instantly calculate the near and far focus limits, total depth of field, and the distribution of sharpness in front of and behind your subject.", dofDesc3: "Whether you're shooting landscapes, portraits, macro, or wildlife, Depth of Field Master helps you make informed creative decisions before pressing the shutter.",             dofScreenshots: "See Depth of Field Master in action", footer: "Independent iOS apps · Privacy · Support",
-            dofCaption1: "Clear and intuitive controls", dofCaption2: "Choose from over 250 camera models", dofCaption3: "Learn how to use the app", dofCaption4: "Detailed technical information"
+            dofCaption1: "Clear and intuitive controls", dofCaption2: "Choose from over {cameras} camera models", dofCaption3: "Learn how to use the app", dofCaption4: "Detailed technical information",
+            altHead: "Depth of Field Master header", altHero: "Depth of Field Master on iPhone", altBadge: "Download on the App Store", altShot: "Depth of Field Master screenshot: ",
+            factOS: "iPhone & iPad", factCameras: "camera models", factLangs: "app languages", factFreeV: "Free", factFree: "to download, with an optional premium upgrade",
+            ucTitle: "Made for every kind of shot", ucIntro: "Know how much of the scene will be sharp before you press the shutter.",
+            uc1t: "Landscape", uc1d: "Find the aperture and focus distance that keep foreground and background acceptably sharp.",
+            uc2t: "Portrait", uc2d: "See how much of your subject stays in focus at wide apertures, and how much blur you keep.",
+            uc3t: "Macro", uc3d: "At close range the sharp zone can be a few millimetres thin. Check it before you shoot.",
+            uc4t: "Wildlife", uc4d: "With long lenses and distant subjects, know how much of the animal will really be sharp.",
+            langTitle: "Speaks your language", langIntro: "Depth of Field Master is available in these languages.", langNote: "This list refers to the app. This website is available in English and Italian.",
+            ctaTitle: "Ready to take control of your focus?", ctaText: "Download Depth of Field Master for iPhone and iPad."
         },
             it: { navApps: "App", navAbout: "Approccio", navContact: "Contatti", kicker: "Sviluppo iOS indipendente", headline: "Strumenti per<br><em>ciò che conta.</em>", intro: "App progettate con cura per semplificare le attività quotidiane. Essenziali, pratiche e intuitive.", cta: "Scopri le app FoiaSoft ↗", featured: "App in evidenza", featureText: "Registra, trascrivi e segna i momenti importanti. Audio e trascrizioni rimangono sul tuo dispositivo.", featureCta: "Scopri VoiceSafe ↗", appsTitle: "Pensate per ogni giorno.", appsIntro: "Una raccolta di strumenti mirati, ciascuno progettato per fare bene una cosa.", running: "Piani di allenamento costruiti sul tuo obiettivo, con sessioni strutturate e progressione chiara.", voice: "Registra, trascrivi e organizza l'audio in privato. I tuoi contenuti non lasciano il dispositivo.", dof: "Calcola la profondità di campo con precisione, in base a fotocamera, focale, diaframma e distanza.", nd: "Calcola rapidamente e con semplicità i tempi di lunga esposizione con filtri ND.", health: "Un modo pratico per consultare, analizzare ed esportare i tuoi dati sanitari.",             exif: "Consulta metadati e informazioni EXIF delle immagini con una utility per Mac essenziale.", learn: "Scopri l'app ↗", dofKicker: "Domina la tua messa a fuoco", dofTitle: "Depth of Field Master", dofCategory: "iPhone · Fotografia", dofDesc1: "Depth of Field Master è uno strumento indispensabile per i fotografi che desiderano un controllo preciso della messa a fuoco e della profondità di campo.", dofDesc2: "Seleziona semplicemente il tipo di sensore della tua fotocamera, la lunghezza focale, l'apertura del diaframma e la distanza dal soggetto per calcolare istantaneamente i limiti di messa a fuoco anteriore e posteriore, la profondità di campo totale e la distribuzione della nitidezza davanti e dietro il soggetto.", dofDesc3: "Che tu stia fotografando paesaggi, ritratti, macro o fauna selvatica, Depth of Field Master ti aiuta a prendere decisioni creative consapevoli prima di premere il pulsante di scatto.", dofScreenshots: "Vedi Depth of Field Master in azione", footer: "App iOS indipendenti · Privacy · Supporto",
-            dofCaption1: "Controlli chiari e intuitivi", dofCaption2: "Scegli tra oltre 250 modelli di fotocamera", dofCaption3: "Impara a usare l'app", dofCaption4: "Informazioni tecniche dettagliate"
+            dofCaption1: "Controlli chiari e intuitivi", dofCaption2: "Scegli tra oltre {cameras} modelli di fotocamera", dofCaption3: "Impara a usare l'app", dofCaption4: "Informazioni tecniche dettagliate",
+            altHead: "Intestazione di Depth of Field Master", altHero: "Depth of Field Master su iPhone", altBadge: "Scarica su App Store", altShot: "Schermata di Depth of Field Master: ",
+            factOS: "iPhone e iPad", factCameras: "modelli di fotocamera", factLangs: "lingue dell'app", factFreeV: "Gratis", factFree: "con upgrade premium opzionale",
+            ucTitle: "Per ogni tipo di scatto", ucIntro: "Scopri quanta parte della scena sarà nitida prima di premere il pulsante di scatto.",
+            uc1t: "Paesaggio", uc1d: "Trova diaframma e distanza di messa a fuoco che mantengono nitidi primo piano e sfondo.",
+            uc2t: "Ritratto", uc2d: "Vedi quanta parte del soggetto resta a fuoco con diaframmi aperti e quanto sfocato conservi.",
+            uc3t: "Macro", uc3d: "A distanza ravvicinata la zona nitida può essere spessa pochi millimetri. Verificala prima di scattare.",
+            uc4t: "Fauna selvatica", uc4d: "Con teleobiettivi e soggetti lontani, scopri quanta parte dell'animale sarà davvero nitida.",
+            langTitle: "Parla la tua lingua", langIntro: "Depth of Field Master è disponibile in queste lingue.", langNote: "Questo elenco si riferisce all'app. Questo sito è disponibile in inglese e italiano.",
+            ctaTitle: "Pronto a dominare la tua messa a fuoco?", ctaText: "Scarica Depth of Field Master per iPhone e iPad."
         }
         };
         for (const lang of ["en", "it"]) { try { Object.assign(T[lang], T_ABOUT_CONTACT[lang]); } catch(e) {} }
@@ -616,12 +954,19 @@
           document.documentElement.lang = x;
           document.querySelectorAll('[data-t]').forEach(el => {
             const k = el.dataset.t;
-            if (T[x] && T[x][k] !== undefined) el.innerHTML = T[x][k];
+            if (T[x] && T[x][k] !== undefined) el.innerHTML = fill(T[x][k]);
           });
           const btn = document.getElementById('lang');
           if (btn) btn.textContent = x === 'en' ? 'IT 🇮🇹' : 'EN 🇬🇧';
-          const badge = document.getElementById('appStoreBadge');
-          if (badge) badge.src = x === 'it' ? '../assets/Download_on_the_App_Store_Badge_IT_RGB_blk_100317.svg' : '../assets/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg';
+          document.querySelectorAll('.appStoreBadge').forEach(badge => {
+            badge.src = x === 'it' ? '../assets/Download_on_the_App_Store_Badge_IT_RGB_blk_100317.svg' : '../assets/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg';
+          });
+          document.querySelectorAll('[data-alt]').forEach(img => {
+            const t = T[x] || {};
+            const cap = img.dataset.altCap ? fill(t[img.dataset.altCap] || '') : '';
+            img.alt = fill(t[img.dataset.alt] || '') + cap;
+          });
+          renderFacts();
           document.querySelectorAll('a[href]').forEach(a => {
             const h = a.getAttribute('href');
             if (!h || h.startsWith('http') || h.startsWith('mailto:') || h.startsWith('#')) return;
@@ -636,13 +981,29 @@
           const u = location.href.replace(/[?&]lang=[^&]*/g, '').replace(/[?&]$/, '');
           location.href = u + (u.includes('?') ? '&' : '?') + 'lang=' + next;
         };
+        function renderFacts() {
+          const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+          set('factOS', 'iOS ' + APP_FACTS.minIOS + '+');
+          set('factCameras', APP_FACTS.cameras + '+');
+          set('factLangs', APP_FACTS.languages.length);
+          const chips = document.getElementById('langChips');
+          if (chips && !chips.children.length) {
+            APP_FACTS.languages.forEach(l => {
+              const c = document.createElement('span');
+              c.className = 'chip';
+              c.lang = l.code;
+              c.textContent = l.name;
+              chips.appendChild(c);
+            });
+          }
+        }
         setLang(lang);
 
         const shots = [
-            { img: "../assets/Depth_of_Field_Master/DOF_screenshot_1.png", cap: "dofCaption1" },
-            { img: "../assets/Depth_of_Field_Master/DOF_screenshot_2.png", cap: "dofCaption2" },
-            { img: "../assets/Depth_of_Field_Master/DOF_screenshot_3.png", cap: "dofCaption3" },
-            { img: "../assets/Depth_of_Field_Master/DOF_screenshot_4.png", cap: "dofCaption4" }
+            { img: "../assets/Depth_of_Field_Master/DOF_screenshot_1.webp", cap: "dofCaption1" },
+            { img: "../assets/Depth_of_Field_Master/DOF_screenshot_2.webp", cap: "dofCaption2" },
+            { img: "../assets/Depth_of_Field_Master/DOF_screenshot_3.webp", cap: "dofCaption3" },
+            { img: "../assets/Depth_of_Field_Master/DOF_screenshot_4.webp", cap: "dofCaption4" }
         ];
         let idx = 0;
         const lb = document.getElementById("lightbox");
@@ -650,10 +1011,47 @@
         const lbImg = document.getElementById("lightboxImg");
         const lbCap = document.getElementById("lightboxCaption");
 
+        // crea i dot sotto la strip
+        const dotsContainer = document.getElementById('stripDots');
+        shots.forEach((_, i) => {
+            const d = document.createElement('span');
+            d.className = 'dot';
+            if (i === idx) d.classList.add('active');
+            d.onclick = () => { idx = i; updateStrip(); };
+            dotsContainer.appendChild(d);
+        });
+
+        // sync dots con lo scroll della strip
+        let scrollTick;
+        strip.addEventListener('scroll', () => {
+            clearTimeout(scrollTick);
+            scrollTick = setTimeout(() => {
+                const stripRect = strip.getBoundingClientRect();
+                const centerX = stripRect.left + stripRect.width / 2;
+                let nearest = 0;
+                let minDist = Infinity;
+                [...strip.children].forEach((el, i) => {
+                    const r = el.getBoundingClientRect();
+                    const dist = Math.abs((r.left + r.width / 2) - centerX);
+                    if (dist < minDist) { minDist = dist; nearest = i; }
+                });
+                if (nearest !== idx) {
+                    idx = nearest;
+                    updateStrip();
+                }
+            }, 100);
+        }, { passive: true });
+
         function updateStrip() {
             [...strip.children].forEach((el, i) => {
                 el.classList.toggle("featured", i === idx);
             });
+            updateDots();
+        }
+
+        function updateDots() {
+            const dots = document.getElementById('stripDots').children;
+            [...dots].forEach((d, i) => d.classList.toggle('active', i === idx));
         }
 
         function changeStrip(d) {
@@ -664,8 +1062,8 @@
         function openLightbox(i) {
             idx = i;
             lbImg.src = shots[idx].img;
-            lbImg.alt = shots[idx].cap;
-            lbCap.textContent = T[lang]?.[shots[idx].cap] ?? shots[idx].cap;
+            lbImg.alt = (T[lang]?.altShot ?? '') + fill(T[lang]?.[shots[idx].cap] ?? '');
+            lbCap.textContent = fill(T[lang]?.[shots[idx].cap] ?? shots[idx].cap);
             updateStrip();
             lb.classList.add("is-open");
             lb.setAttribute("aria-hidden", "false");
@@ -681,8 +1079,8 @@
         function changeImage(d) {
             idx = (idx + d + shots.length) % shots.length;
             lbImg.src = shots[idx].img;
-            lbImg.alt = shots[idx].cap;
-            lbCap.textContent = T[lang]?.[shots[idx].cap] ?? shots[idx].cap;
+            lbImg.alt = (T[lang]?.altShot ?? '') + fill(T[lang]?.[shots[idx].cap] ?? '');
+            lbCap.textContent = fill(T[lang]?.[shots[idx].cap] ?? shots[idx].cap);
             updateStrip();
         }
 
