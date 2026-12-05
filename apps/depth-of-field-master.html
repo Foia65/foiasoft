@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Depth of Field Master — FoiaSoft</title>
     <meta name="description" content="Explore depth of field with precise camera, lens, aperture and distance calculations.">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
 
     <!-- Safari on iPhone/iPad: native "Open in App Store" banner -->
     <meta name="apple-itunes-app" content="app-id=6746701993">
@@ -112,9 +113,9 @@
 
         .headrow {
             display: flex;
-            align-items: end;
-            justify-content: space-between;
-            gap: 30px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
             margin-bottom: 32px
         }
 
@@ -126,9 +127,9 @@
         }
 
         .headrow p {
-            max-width: 470px;
             color: var(--sub);
-            margin: 0
+            margin: 0;
+            white-space: nowrap
         }
 
         .eyebrow {
@@ -172,32 +173,6 @@
             display: inline-flex;
             justify-content: center;
             gap: 32px
-        }
-
-        .badge {
-            background: #000;
-            color: #fff;
-            padding: 13px 20px;
-            border-radius: 999px;
-            font-weight: 750;
-            font-size: .92rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px
-        }
-
-        .badge:hover {
-            background: #1a1a1a
-        }
-
-        .store-link {
-            color: var(--blue);
-            font-weight: 750;
-            font-size: .92rem
-        }
-
-        .store-link:hover {
-            text-decoration: underline
         }
 
         .category {
@@ -328,7 +303,8 @@
             transform: translateY(-50%);
             display: grid;
             place-items: center;
-            box-shadow: 0 4px 12px #0000001a
+            box-shadow: 0 4px 12px #0000001a;
+            z-index: 10
         }
 
         .screenshotbtn:hover {
@@ -578,7 +554,14 @@
             }
 
             .chip {
-                padding: 8px 14px
+                padding: 8px 14px;
+                flex-shrink: 0
+            }
+
+            .chips {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                gap: 8px
             }
 
             .cta-band {
@@ -610,11 +593,14 @@
             }
 
             .headrow {
-                display: block
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px
             }
 
             .headrow p {
-                margin-top: 12px
+                margin-top: 12px;
+                white-space: normal
             }
 
             .headrow h2 {
@@ -646,7 +632,6 @@
             .screenshotstrip {
                 padding: 0 16px 12px 16px;
                 gap: 12px;
-                touch-action: pan-x
             }
 
             .screenshotstrip figure {
@@ -708,57 +693,6 @@
                 padding: 20px 0
             }
         }
-
-        @media(max-width:580px) {
-            .wrap {
-                width: calc(100% - 34px)
-            }
-
-            header {
-                height: 72px
-            }
-
-            .hero {
-                padding: 48px 0
-            }
-
-            .headrow h2 {
-                font-size: 2.15rem
-            }
-
-            .app-hero-media img {
-                display: none
-            }
-
-            .app-hero-media-mobile {
-                display: block
-            }
-
-            .app-hero-media-mobile img {
-                width: auto;
-                height: auto;
-                max-width: 200px;
-                border-radius: 20px;
-                object-fit: contain;
-                display: block;
-                margin: 0 auto 12px
-            }
-
-            .hero-banner img {
-            }
-
-            .category {
-                display: none
-            }
-
-            .section {
-                padding: 20px 0
-            }
-
-            footer {
-                flex-direction: column
-            }
-        }
     </style>
     <link rel="stylesheet" href="../includes/about-contact.css">
 </head>
@@ -802,7 +736,7 @@
         </section>
         <section class="wrap section">
             <div class="headrow">
-                <h2 data-t="dofScreenshots">See Depth of Field Master in action</h2>
+                <h2 data-t="dofScreenshots">See DoF Master in action</h2>
             </div>
             <div class="screenshotarea">
                 <button class="screenshotbtn prev" onclick="changeStrip(-1)" aria-label="Previous">‹</button>
@@ -837,7 +771,7 @@
                 <button class="nav prev" onclick="changeImage(-1)" aria-label="Previous">‹</button>
                 <div class="panel">
                     <img id="lightboxImg" src="" alt="">
-                    <div id="lightboxCaption" class="caption" data-t="dofCaption1"></div>
+                    <div id="lightboxCaption" class="caption"></div>
                 </div>
                 <button class="nav next" onclick="changeImage(1)" aria-label="Next">›</button>
             </div>
@@ -857,12 +791,12 @@
         <section class="wrap section">
             <div class="headrow">
                 <h2 data-t="langTitle">Speaks your language</h2>
-                <p data-t="langIntro">Depth of Field Master is available in these languages.</p>
+                <p data-t="langIntro">Depth of Field Master is available in these languages:</p>
             </div>
             <div class="chips" id="langChips"></div>
         </section>
         <section class="wrap section">
-            <div class="cta-band" style="background-color: #dceee7;">
+            <div class="cta-band">
                 <h2 data-t="ctaTitle">Ready to take control of your focus?</h2>
                 <p data-t="ctaText">Download Depth of Field Master for iPhone and iPad.</p>
                 <div class="download-row">
@@ -872,7 +806,7 @@
         </section>
     <div id="shared-sections"></div>
     </main>
-    <footer class="wrap"><span style="margin-top: 0; margin-right: auto; margin-bottom: 0; margin-left: auto;">© 2026 FoiaSoft</span>
+    <footer class="wrap"><span style="margin-top: 0; margin-right: auto; margin-bottom: 0; margin-left: auto;">© 2026 Foiasoft — All rights reserved</span>
     </footer>
     <script src="../includes/i18n-about-contact.js"></script>
     <script>
@@ -920,7 +854,7 @@
         })();
 
         const T = {
-            en: { navApps: "Apps", navAbout: "About", navContact: "Contact", kicker: "Independent iOS development", headline: "Tools for the<br><em>things that matter.</em>", intro: "Thoughtfully designed apps that make everyday tasks easier. Focused, practical and made with care.", cta: "Explore FoiaSoft apps ↗", featured: "Featured app", featureText: "Capture conversations, transcribe and bookmark the moments that matter. Your audio and transcripts stay on your device.", featureCta: "Discover VoiceSafe ↗", appsTitle: "Made for everyday use.", appsIntro: "A collection of focused tools, each designed to do one thing well.", running: "Training plans built around your race goal, with structured workouts and a clear progression.", voice: "Record, transcribe and organize audio privately. Your content never leaves your device.", dof: "Explore depth of field with precise camera, lens, aperture and distance calculations.", nd: "Calculate long exposure times with neutral density filters, quickly and intuitively.", health: "A convenient way to view, analyze and export your health data.",             exif: "Inspect image metadata and EXIF information with a focused Mac utility.", learn: "Explore app ↗", dofKicker: "TAKE CONTROL OF YOUR FOCUS", dofTitle: "Depth of Field Master", dofCategory: "iPhone · Photography", dofDesc1: "Depth of Field Master is an essential tool for photographers who want precise control over focus and depth of field.", dofDesc2: "Simply select your camera's sensor type, focal length, aperture, and subject distance to instantly calculate the near and far focus limits, total depth of field, and the distribution of sharpness in front of and behind your subject.", dofDesc3: "Whether you're shooting landscapes, portraits, macro, or wildlife, Depth of Field Master helps you make informed creative decisions before pressing the shutter.",             dofScreenshots: "See Depth of Field Master in action", footer: "Independent iOS apps · Privacy · Support",
+            en: { navApps: "Apps", navAbout: "About", navContact: "Contact",                             dofKicker: "TAKE CONTROL OF YOUR FOCUS", dofTitle: "Depth of Field Master", dofCategory: "iPhone · Photography", dofDesc1: "Depth of Field Master is an essential tool for photographers who want precise control over focus and depth of field.", dofDesc2: "Simply select your camera's sensor type, focal length, aperture, and subject distance to instantly calculate the near and far focus limits, total depth of field, and the distribution of sharpness in front of and behind your subject.", dofDesc3: "Whether you're shooting landscapes, portraits, macro, or wildlife, Depth of Field Master helps you make informed creative decisions before pressing the shutter.",             dofScreenshots: "See DoF Master in action", 
             dofCaption1: "Clear and intuitive controls", dofCaption2: "Choose from over {cameras} camera models", dofCaption3: "Learn how to use the app", dofCaption4: "Detailed technical information",
             altHead: "Depth of Field Master header", altHero: "Depth of Field Master on iPhone", altBadge: "Download on the App Store", altShot: "Depth of Field Master screenshot: ",
             factOS: "iPhone & iPad", factCameras: "camera models", factLangs: "app languages", factFreeV: "Free", factFree: "to download, with an optional premium upgrade",
@@ -929,10 +863,10 @@
             uc2t: "Portrait", uc2d: "See how much of your subject stays in focus at wide apertures, and how much blur you keep.",
             uc3t: "Macro", uc3d: "At close range the sharp zone can be a few millimetres thin. Check it before you shoot.",
             uc4t: "Wildlife", uc4d: "With long lenses and distant subjects, know how much of the animal will really be sharp.",
-            langTitle: "Speaks your language", langIntro: "Depth of Field Master is available in these languages.", langNote: "This list refers to the app. This website is available in English and Italian.",
+            langTitle: "Speaks your language", langIntro: "Depth of Field Master is available in these languages:", langNote: "This list refers to the app. This website is available in English and Italian.",
             ctaTitle: "Ready to take control of your focus?", ctaText: "Download Depth of Field Master for iPhone and iPad."
         },
-            it: { navApps: "App", navAbout: "Approccio", navContact: "Contatti", kicker: "Sviluppo iOS indipendente", headline: "Strumenti per<br><em>ciò che conta.</em>", intro: "App progettate con cura per semplificare le attività quotidiane. Essenziali, pratiche e intuitive.", cta: "Scopri le app FoiaSoft ↗", featured: "App in evidenza", featureText: "Registra, trascrivi e segna i momenti importanti. Audio e trascrizioni rimangono sul tuo dispositivo.", featureCta: "Scopri VoiceSafe ↗", appsTitle: "Pensate per ogni giorno.", appsIntro: "Una raccolta di strumenti mirati, ciascuno progettato per fare bene una cosa.", running: "Piani di allenamento costruiti sul tuo obiettivo, con sessioni strutturate e progressione chiara.", voice: "Registra, trascrivi e organizza l'audio in privato. I tuoi contenuti non lasciano il dispositivo.", dof: "Calcola la profondità di campo con precisione, in base a fotocamera, focale, diaframma e distanza.", nd: "Calcola rapidamente e con semplicità i tempi di lunga esposizione con filtri ND.", health: "Un modo pratico per consultare, analizzare ed esportare i tuoi dati sanitari.",             exif: "Consulta metadati e informazioni EXIF delle immagini con una utility per Mac essenziale.", learn: "Scopri l'app ↗", dofKicker: "Domina la tua messa a fuoco", dofTitle: "Depth of Field Master", dofCategory: "iPhone · Fotografia", dofDesc1: "Depth of Field Master è uno strumento indispensabile per i fotografi che desiderano un controllo preciso della messa a fuoco e della profondità di campo.", dofDesc2: "Seleziona semplicemente il tipo di sensore della tua fotocamera, la lunghezza focale, l'apertura del diaframma e la distanza dal soggetto per calcolare istantaneamente i limiti di messa a fuoco anteriore e posteriore, la profondità di campo totale e la distribuzione della nitidezza davanti e dietro il soggetto.", dofDesc3: "Che tu stia fotografando paesaggi, ritratti, macro o fauna selvatica, Depth of Field Master ti aiuta a prendere decisioni creative consapevoli prima di premere il pulsante di scatto.", dofScreenshots: "Vedi Depth of Field Master in azione", footer: "App iOS indipendenti · Privacy · Supporto",
+            it: { navApps: "App", navAbout: "Approccio", navContact: "Contatti",                             dofKicker: "Domina la tua messa a fuoco", dofTitle: "Depth of Field Master", dofCategory: "iPhone · Fotografia", dofDesc1: "Depth of Field Master è uno strumento indispensabile per i fotografi che desiderano un controllo preciso della messa a fuoco e della profondità di campo.", dofDesc2: "Seleziona semplicemente il tipo di sensore della tua fotocamera, la lunghezza focale, l'apertura del diaframma e la distanza dal soggetto per calcolare istantaneamente i limiti di messa a fuoco anteriore e posteriore, la profondità di campo totale e la distribuzione della nitidezza davanti e dietro il soggetto.", dofDesc3: "Che tu stia fotografando paesaggi, ritratti, macro o fauna selvatica, Depth of Field Master ti aiuta a prendere decisioni creative consapevoli prima di premere il pulsante di scatto.", dofScreenshots: "DoF Master in azione", 
             dofCaption1: "Controlli chiari e intuitivi", dofCaption2: "Scegli tra oltre {cameras} modelli di fotocamera", dofCaption3: "Impara a usare l'app", dofCaption4: "Informazioni tecniche dettagliate",
             altHead: "Intestazione di Depth of Field Master", altHero: "Depth of Field Master su iPhone", altBadge: "Scarica su App Store", altShot: "Schermata di Depth of Field Master: ",
             factOS: "iPhone e iPad", factCameras: "modelli di fotocamera", factLangs: "lingue dell'app", factFreeV: "Gratis", factFree: "con upgrade premium opzionale",
@@ -941,7 +875,7 @@
             uc2t: "Ritratto", uc2d: "Vedi quanta parte del soggetto resta a fuoco con diaframmi aperti e quanto sfocato conservi.",
             uc3t: "Macro", uc3d: "A distanza ravvicinata la zona nitida può essere spessa pochi millimetri. Verificala prima di scattare.",
             uc4t: "Fauna selvatica", uc4d: "Con teleobiettivi e soggetti lontani, scopri quanta parte dell'animale sarà davvero nitida.",
-            langTitle: "Parla la tua lingua", langIntro: "Depth of Field Master è disponibile in queste lingue.", langNote: "Questo elenco si riferisce all'app. Questo sito è disponibile in inglese e italiano.",
+            langTitle: "Parla la tua lingua", langIntro: "Depth of Field Master è disponibile in queste lingue:", langNote: "Questo elenco si riferisce all'app. Questo sito è disponibile in inglese e italiano.",
             ctaTitle: "Pronto a dominare la tua messa a fuoco?", ctaText: "Scarica Depth of Field Master per iPhone e iPad."
         }
         };
@@ -1057,6 +991,13 @@
         function changeStrip(d) {
             idx = (idx + d + shots.length) % shots.length;
             updateStrip();
+            const el = strip.children[idx];
+            if (el) {
+                const rect = el.getBoundingClientRect();
+                const stripRect = strip.getBoundingClientRect();
+                const offset = rect.left - stripRect.left + strip.scrollLeft - (stripRect.width - rect.width) / 2;
+                strip.scrollTo({ left: offset, behavior: 'smooth' });
+            }
         }
 
         function openLightbox(i) {
