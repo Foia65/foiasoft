@@ -1,5 +1,6 @@
 # Ignore user-specific Xcode project data
 support_files/
+Icon?
 
 # Ignore derived data, build, logs
 support_files/

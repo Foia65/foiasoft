@@ -1,90 +1,1075 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Work in Progress</title>
-  <link rel="icon" href="/favicon.ico" type="image/x-icon">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ND Slow Shutter — FoiaSoft</title>
+    <meta name="description" content="Calculate the perfect shutter speed when using Neutral Density (ND) filters—focus on creativity, not math.">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      color: #e2e8f0;
-      padding: 24px;
-      text-align: center;
-    }
+    <!-- Safari on iPhone/iPad: native "Open in App Store" banner -->
+    <meta name="apple-itunes-app" content="app-id=6747008686">
 
-    .card {
-      max-width: 520px;
-      width: 100%;
-    }
+    <!-- Open Graph / Twitter. Crawlers don't run JS, so these stay static and English.
+         Replace YOUR-DOMAIN.com with the real domain (3 occurrences) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="FoiaSoft">
+    <meta property="og:title" content="ND Slow Shutter — FoiaSoft">
+    <meta property="og:description" content="Calculate the perfect shutter speed when using Neutral Density (ND) filters—focus on creativity, not math.">
+    <meta property="og:url" content="https://YOUR-DOMAIN.com/apps/nd-slow-shutter.html">
+    <meta property="og:image" content="https://YOUR-DOMAIN.com/assets/ND_slow_shutter/NDSS_head.webp">
+    <meta property="og:image:alt" content="ND Slow Shutter header">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="it_IT">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ND Slow Shutter — FoiaSoft">
+    <meta name="twitter:description" content="Calculate the perfect shutter speed when using Neutral Density (ND) filters—focus on creativity, not math.">
+    <meta name="twitter:image" content="https://YOUR-DOMAIN.com/assets/ND_slow_shutter/NDSS_head.webp">
+    <style>
+        :root {
+            --ink: #17243a;
+            --sub: #657287;
+            --blue: #254fc7;
+            --blue2: #3e68dd;
+            --paper: #f8f7f4;
+            --white: #fff;
+            --line: #e6e5e1;
+            --navy: #17243a;
+            --mint: #dceee7;
+            --radius: 24px
+        }
 
-    .icon {
-      font-size: 64px;
-      line-height: 1;
-      margin-bottom: 24px;
-      display: inline-block;
-      animation: spin 6s linear infinite;
-    }
+        * {
+            box-sizing: border-box
+        }
 
-    @keyframes spin {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(360deg); }
-    }
+        html {
+            scroll-behavior: smooth
+        }
 
-    h1 {
-      font-size: clamp(28px, 6vw, 42px);
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      margin-bottom: 16px;
-      color: #f8fafc;
-    }
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.55
+        }
 
-    p {
-      font-size: 17px;
-      line-height: 1.7;
-      color: #94a3b8;
-      margin-bottom: 12px;
-    }
+        .wrap {
+            width: min(1160px, calc(100% - 48px));
+            margin: auto
+        }
 
-    .badge {
-      display: inline-block;
-      margin-top: 28px;
-      padding: 10px 22px;
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: #0f172a;
-      background: #38bdf8;
-      border-radius: 999px;
-    }
+        a {
+            text-decoration: none;
+            color: inherit
+        }
 
-    footer {
-      margin-top: 48px;
-      font-size: 13px;
-      color: #475569;
-    }
-  </style>
+        header {
+            height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            letter-spacing: -.07em;
+            font-weight: 850
+        }
+
+        .logo i {
+            color: var(--blue);
+            font-style: normal
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            font-size: .94rem;
+            color: var(--sub)
+        }
+
+        nav a:hover {
+            color: var(--blue)
+        }
+
+        .lang {
+            background: transparent;
+            border: 1px solid #d5d9df;
+            border-radius: 999px;
+            padding: 8px 13px;
+            font: inherit;
+            color: var(--ink);
+            cursor: pointer
+        }
+
+        .section {
+            padding: 66px 0
+        }
+
+        .headrow {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 32px
+        }
+
+        .headrow h2 {
+            margin: 0;
+            font-size: 2.5rem;
+            line-height: 1.01;
+            letter-spacing: -.065em
+        }
+
+        .headrow p {
+            color: var(--sub);
+            margin: 0;
+            white-space: nowrap
+        }
+
+        .eyebrow {
+            font-size: .76rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: var(--blue)
+        }
+
+        h1 {
+            font-size: clamp(3.2rem, 6vw, 5.4rem);
+            line-height: 1.01;
+            letter-spacing: -.075em;
+            margin: 19px 0 23px;
+            font-weight: 780
+        }
+
+        h1 em {
+            font-style: normal;
+            color: var(--blue)
+        }
+
+        .btn {
+            display: inline-flex;
+            background: var(--blue);
+            color: white;
+            padding: 13px 20px;
+            border-radius: 999px;
+            font-weight: 750;
+            margin-top: 24px;
+            box-shadow: 0 9px 22px #254fc72a
+        }
+
+        .btn:hover {
+            background: var(--blue2)
+        }
+
+        .contact .btn {
+            min-width: 200px;
+            display: inline-flex;
+            justify-content: center;
+            gap: 32px
+        }
+
+        .category {
+            color: #8792a2;
+            font-size: .78rem;
+            margin-top: 2px
+        }
+
+        .app-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center
+        }
+
+        .app-hero-media {
+            display: flex;
+            justify-content: center
+        }
+
+        .app-hero-media img {
+            height: 560px;
+            width: auto;
+            max-width: 100%;
+            border-radius: 30px;
+            object-fit: contain;
+            display: block;
+            box-shadow: 0 20px 40px #00000014
+        }
+
+        .app-hero-media-mobile {
+            display: none
+        }
+
+        .hero-banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius);
+}
+
+        .download-row {
+            margin-top: 22px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .screenshotarea {
+            position: relative;
+            overflow: visible;
+            margin-top: 10px
+        }
+
+        .screenshotstrip {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scroll-snap-type: x proximity;
+            scrollbar-width: none;
+            padding: 0 100px 8px;
+            -webkit-overflow-scrolling: touch
+        }
+
+        .screenshotstrip::-webkit-scrollbar {
+            display: none
+        }
+
+        .screenshotstrip figure {
+            margin: 0;
+            flex: 0 0 auto;
+            width: min(360px, 94vw);
+            aspect-ratio: 3 / 4;
+            scroll-snap-align: center;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #eef1f5;
+            opacity: .7;
+            transform: scale(.86);
+            cursor: pointer;
+            position: relative;
+            transition: opacity .3s, transform .3s, box-shadow .3s;
+            box-shadow: 0 6px 16px #0000000f
+        }
+
+        .screenshotstrip figure.featured {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 2;
+            box-shadow: 0 14px 30px #00000020
+        }
+
+        .screenshotstrip figure:hover {
+            opacity: 1;
+            transform: scale(1)
+        }
+
+        .screenshotstrip img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block
+        }
+
+        .screenshotstrip figcaption {
+            margin: 0;
+            padding: 10px 12px;
+            color: var(--ink);
+            font-size: 1rem;
+            font-weight: 700;
+            background: rgba(255, 255, 255, .95);
+            border-top: 1px solid var(--line)
+        }
+
+        .screenshotbtn {
+            position: absolute;
+            top: 50%;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .9);
+            border: none;
+            color: var(--ink);
+            font-size: 1.5rem;
+            line-height: 1;
+            cursor: pointer;
+            transform: translateY(-50%);
+            display: grid;
+            place-items: center;
+            box-shadow: 0 4px 12px #0000001a;
+            z-index: 10
+        }
+
+        .screenshotbtn:hover {
+            background: #fff
+        }
+
+        .screenshotbtn.prev { left: 12px }
+        .screenshotbtn.next { right: 12px }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, .9);
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .3s
+        }
+
+        .lightbox.is-open {
+            opacity: 1;
+            pointer-events: auto
+        }
+
+        .lightbox .panel {
+            position: relative;
+            max-width: 90vw;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 85vh;
+            object-fit: contain;
+            display: block;
+            border-radius: 16px
+        }
+
+        .lightbox .caption {
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center
+        }
+
+        .lightbox .close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .9);
+            border: none;
+            color: var(--ink);
+            font-size: 2.2rem;
+            line-height: 1;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 4px 12px #00000033;
+            z-index: 20
+        }
+
+        .lightbox .close:hover {
+            background: #fff
+        }
+
+        .lightbox .nav {
+            position: absolute;
+            top: 50%;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .9);
+            border: none;
+            color: var(--ink);
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+            transform: translateY(-50%);
+            display: grid;
+            place-items: center;
+            z-index: 20
+        }
+
+        .lightbox .nav.prev { left: 32px }
+        .lightbox .nav.next { right: 32px }
+
+        .lightbox .nav:hover {
+            background: #fff
+        }
+
+
+        /* Key facts, use cases, languages, closing CTA */
+        .section.facts-sec { padding: 0 0 40px }
+
+        .facts {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px
+        }
+
+        .fact {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 20px 22px
+        }
+
+        .fact b {
+            display: block;
+            font-size: 1.7rem;
+            line-height: 1.15;
+            letter-spacing: -.04em;
+            color: var(--blue)
+        }
+
+        .fact span {
+            display: block;
+            margin-top: 4px;
+            font-size: .88rem;
+            color: var(--sub)
+        }
+
+        .usecases {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px
+        }
+
+        .usecase {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 20px
+        }
+
+        .usecase-head {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .usecase .ico {
+            width: 84px;
+            height: 84px;
+            flex-shrink: 0;
+            object-fit: cover;
+            border-radius: 14px
+        }
+
+        .usecase h3 {
+            margin: 0;
+            font-size: 1.15rem;
+            letter-spacing: -.02em
+        }
+
+        .usecase p {
+            margin: 12px 0 0;
+            color: var(--sub);
+            font-size: .94rem
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .chip {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 10px 18px;
+            font-weight: 650
+        }
+
+        .langnote {
+            margin: 18px 0 0;
+            color: var(--sub);
+            font-size: .9rem
+        }
+
+        .cta-band {
+            text-align: center;
+            background: var(--mint);
+            border-radius: 30px;
+            padding: 48px 24px
+        }
+
+        .cta-band h2 {
+            margin: 0 0 12px;
+            font-size: 2.2rem;
+            line-height: 1.01;
+            letter-spacing: -.06em
+        }
+
+        .cta-band p {
+            margin: 0;
+            color: var(--sub)
+        }
+
+        .cta-band .download-row {
+            justify-content: center;
+            margin-top: 22px
+        }
+
+        @media(max-width:1000px) {
+
+            .facts,
+            .usecases {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:580px) {
+
+            .facts {
+                gap: 10px
+            }
+
+            .fact {
+                padding: 16px
+            }
+
+            .fact b {
+                font-size: 1.4rem
+            }
+
+            .usecases {
+                grid-template-columns: 1fr
+            }
+
+            .usecase .ico {
+                width: 66px;
+                height: 66px;
+                border-radius: 12px
+            }
+
+            .chip {
+                padding: 8px 14px;
+                flex-shrink: 0
+            }
+
+            .chips {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                gap: 8px
+            }
+
+            .cta-band {
+                padding: 32px 18px
+            }
+
+            .cta-band h2 {
+                font-size: 1.8rem
+            }
+        }
+
+        footer {
+            padding: 32px 0 40px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            color: #788496;
+            font-size: .9rem
+        }
+
+        @media(max-width:850px) {
+            nav .links {
+                display: none
+            }
+
+
+            .app-hero {
+                grid-template-columns: 1fr
+            }
+
+            h1 {
+                margin-bottom: 6px
+            }
+
+            .category {
+                margin-top: 0;
+                margin-bottom: 20px
+            }
+
+            .headrow {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px
+            }
+
+            .headrow p {
+                margin-top: 12px;
+                white-space: normal
+            }
+
+            .headrow h2 {
+                font-size: 2.15rem
+            }
+
+            .app-hero-media img {
+                display: none
+            }
+
+            .app-hero-media-mobile {
+                display: block
+            }
+
+            .app-hero-media-mobile img {
+                width: auto;
+                height: auto;
+                max-width: 200px;
+                border-radius: 20px;
+                object-fit: contain;
+                display: block;
+                margin: 20px auto 12px
+            }
+
+            .screenshotbtn {
+                display: none
+            }
+
+            .screenshotstrip {
+                padding: 0 16px 12px 16px;
+                gap: 12px;
+            }
+
+            .screenshotstrip figure {
+                width: 76vw;
+                scroll-snap-align: start;
+                opacity: 1;
+                transform: none;
+                position: relative;
+                cursor: pointer;
+                box-shadow: 0 10px 24px #00000015
+            }
+
+            .screenshotstrip figure.featured {
+                opacity: 1;
+                transform: none;
+                box-shadow: 0 14px 30px #00000020
+            }
+
+            .tap-badge {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                width: 26px;
+                height: 26px;
+                background: rgba(0, 0, 0, .55);
+                color: #fff;
+                border-radius: 50%;
+                font-size: 1rem;
+                line-height: 1;
+                display: grid;
+                place-items: center;
+                pointer-events: none;
+                font-weight: 700
+            }
+
+            .strip-dots {
+                display: flex;
+                gap: 8px;
+                justify-content: center;
+                margin-top: 10px;
+                padding-bottom: 4px
+            }
+
+            .strip-dots .dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: #c7d2de;
+                cursor: pointer;
+                transition: background .2s, transform .2s
+            }
+
+            .strip-dots .dot.active {
+                background: var(--blue);
+                transform: scale(1.3)
+            }
+
+            .section {
+                padding: 20px 0
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="../includes/about-contact.css">
 </head>
+
 <body>
-  <main class="card">
-    <div class="icon" aria-hidden="true">⚙️</div>
-    <h1>Work in Progress</h1>
-    <p>We're building something new.</p>
-    <p>This page will be available soon.</p>
-    <span class="badge">Check back soon</span>
-    <footer>&copy; 2026 Foiasoft — All rights reserved</footer>
-  </main>
+    <header class="wrap"><a class="logo" href="../index.html">Foia<i>Soft</i></a>
+        <nav><span class="links"><a href="../index.html#apps" data-t="navApps">Apps</a>&nbsp;&nbsp;&nbsp; <a href="../index.html#about" data-t="navAbout">About</a>&nbsp;&nbsp;&nbsp; <a href="../index.html#contact" data-t="navContact">Contact</a></span><button class="lang" id="lang">IT 🇮🇹</button></nav>
+    </header>
+    <main>
+        <section class="wrap section hero-banner">
+            <img src="../assets/ND_slow_shutter/NDSS_head.webp" alt="ND Slow Shutter header" data-alt="altHead">
+        </section>
+        <section class="wrap section">
+<div class="app-hero">
+    <div class="app-hero-media">
+        <img src="../assets/ND_slow_shutter/NDSS_feat.webp" alt="ND Slow Shutter hero" data-alt="altHero">
+    </div>
+    <div>
+        <div class="eyebrow" data-t="ndssKicker">ND FILTERS MADE SIMPLE</div>
+        <h1 data-t="ndssTitle">ND Slow Shutter</h1>
+        <div class="category" data-t="ndssCategory">iPhone · Photography</div>
+        <div class="app-hero-media-mobile">
+            <img src="../assets/ND_slow_shutter/NDSS_feat.webp" alt="ND Slow Shutter hero" data-alt="altHero">
+        </div>
+        <p data-t="ndssDesc1">ND Slow Shutter helps you calculate the perfect shutter speed when using Neutral Density (ND) filters—so you can focus on creativity, not math.</p>
+        <p data-t="ndssDesc2">Enter your base exposure and ND filter strength (ND1–ND20) to get precise results in seconds, with an optional countdown timer for long exposures.</p>
+        <p data-t="ndssDesc3">Clean, fast interface designed for photographers of all levels. Shoot silky waterfalls, smooth seascapes, and motion blur with confidence.</p>
+        <div class="download-row">
+            <a href="https://apps.apple.com/us/app/nd-slow-shutter/id6747008686" target="_blank" rel="noopener"><img class="appStoreBadge" src="../assets/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" data-alt="altBadge" style="width:140px;height:auto;display:block;border-radius:18px"></a>
+        </div>
+    </div>
+</div>
+        </section>
+        <section class="wrap section facts-sec">
+            <div class="facts">
+                <div class="fact"><b id="factOS"></b><span data-t="factOS">iPhone & iPad</span></div>
+                <div class="fact"><b data-t="factFreeV">Free</b><span data-t="factFree">to download, with an optional premium upgrade</span></div>
+                <div class="fact"><b id="factLangs"></b><span data-t="factLangs">app languages</span></div>
+                <div class="fact"><b data-t="factWatch">Apple Watch</b><span data-t="factWatchDetail">Supported in premium version</span></div>
+            </div>
+        </section>
+        <section class="wrap section">
+            <div class="headrow">
+                <h2 data-t="ndssScreenshots">See ND Slow Shutter in action</h2>
+            </div>
+            <div class="screenshotarea">
+                <button class="screenshotbtn prev" onclick="changeStrip(-1)" aria-label="Previous">‹</button>
+                <div class="screenshotstrip" id="screenshotstrip">
+                    <figure class="featured" onclick="openLightbox(0)">
+                        <img src="../assets/ND_slow_shutter/NDSS_screenshot_1.webp" alt="ND Slow Shutter screenshot: " data-alt="altShot" data-alt-cap="ndssCaption1">
+                        <span class="tap-badge">⤢</span>
+                        <figcaption data-t="ndssCaption1">Simple and intuitive interface</figcaption>
+                    </figure>
+                    <figure onclick="openLightbox(1)">
+                        <img src="../assets/ND_slow_shutter/NDSS_screenshot_2.webp" alt="ND Slow Shutter screenshot: " data-alt="altShot" data-alt-cap="ndssCaption2">
+                        <span class="tap-badge">⤢</span>
+                        <figcaption data-t="ndssCaption2">Timer for longer exposures</figcaption>
+                    </figure>
+                    <figure onclick="openLightbox(2)">
+                        <img src="../assets/ND_slow_shutter/NDSS_screenshot_3.webp" alt="ND Slow Shutter screenshot: " data-alt="altShot" data-alt-cap="ndssCaption3">
+                        <span class="tap-badge">⤢</span>
+                        <figcaption data-t="ndssCaption3">Help for using the app</figcaption>
+                    </figure>
+                    <figure onclick="openLightbox(3)">
+                        <img src="../assets/ND_slow_shutter/NDSS_screenshot_4.webp" alt="ND Slow Shutter screenshot: " data-alt="altShot" data-alt-cap="ndssCaption4">
+                        <span class="tap-badge">⤢</span>
+                        <figcaption data-t="ndssCaption4">Long exposure and ND filter explanations</figcaption>
+                    </figure>
+                    <figure onclick="openLightbox(4)">
+                        <img src="../assets/ND_slow_shutter/NDSS_screenshot_5.webp" alt="ND Slow Shutter screenshot: " data-alt="altShot" data-alt-cap="ndssCaption5">
+                        <span class="tap-badge">⤢</span>
+                        <figcaption data-t="ndssCaption5">Apple Watch version</figcaption>
+                    </figure>
+                </div>
+                <div class="strip-dots" id="stripDots"></div>
+                <button class="screenshotbtn next" onclick="changeStrip(1)" aria-label="Next">›</button>
+            </div>
+
+            <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+                <button class="close" onclick="closeLightbox()" aria-label="Close">×</button>
+                <button class="nav prev" onclick="changeImage(-1)" aria-label="Previous">‹</button>
+                <div class="panel">
+                    <img id="lightboxImg" src="" alt="">
+                    <div id="lightboxCaption" class="caption"></div>
+                </div>
+                <button class="nav next" onclick="changeImage(1)" aria-label="Next">›</button>
+            </div>
+        </section>
+        <section class="wrap section">
+            <div class="headrow">
+                <h2 data-t="ucTitle">Made for long exposures</h2>
+                <p data-t="ucIntro">Calculate shutter speed and shoot with confidence.</p>
+            </div>
+            <div class="usecases">
+                <div class="usecase"><div class="usecase-head"><img class="ico" src="../assets/ND_slow_shutter/instant_calc.webp" alt="Instant Calculations"><h3 data-t="uc1t">Instant Calculations</h3></div><p data-t="uc1d">ND1–ND20 filter strength, precise results in seconds</p></div>
+                <div class="usecase"><div class="usecase-head"><img class="ico" src="../assets/ND_slow_shutter/Timer.webp" alt="Built-in Timer"><h3 data-t="uc2t">Built-in Timer</h3></div><p data-t="uc2d">Optional countdown timer for long exposures</p></div>
+                <div class="usecase"><div class="usecase-head"><img class="ico" src="../assets/ND_slow_shutter/Simple.webp" alt="Simple & Intuitive"><h3 data-t="uc3t">Simple &amp; Intuitive</h3></div><p data-t="uc3d">Clean interface for photographers of all levels</p></div>
+                <div class="usecase"><div class="usecase-head"><img class="ico" src="../assets/ND_slow_shutter/Watch.webp" alt="Apple Watch"><h3 data-t="uc4t">Apple Watch Support</h3></div><p data-t="uc4d">Control exposures and timer from your wrist (Premium)</p></div>
+            </div>
+        </section>
+        <section class="wrap section">
+            <div class="headrow">
+                <h2 data-t="langTitle">Speaks your language</h2>
+                <p data-t="langIntro">ND Slow Shutter is available in these languages:</p>
+            </div>
+            <div class="chips" id="langChips"></div>
+        </section>
+        <section class="wrap section">
+            <div class="cta-band">
+                <h2 data-t="ctaTitle">Ready to master long exposures?</h2>
+                <p data-t="ctaText">Download ND Slow Shutter for iPhone.</p>
+                <div class="download-row">
+                    <a href="https://apps.apple.com/us/app/nd-slow-shutter/id6747008686" target="_blank" rel="noopener"><img class="appStoreBadge" src="../assets/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" data-alt="altBadge" style="width:140px;height:auto;display:block;border-radius:18px"></a>
+                </div>
+            </div>
+        </section>
+    <div id="shared-sections"></div>
+    </main>
+    <footer class="wrap"><span style="margin-top: 0; margin-right: auto; margin-bottom: 0; margin-left: auto;">© 2026 Foiasoft — All rights reserved</span>
+    </footer>
+    <script src="../includes/i18n-about-contact.js"></script>
+    <script>
+        // ---- Single source of truth: edit here when the app changes ----
+        const APP_FACTS = {
+            minIOS: "17.6",
+            // Native names, in the order shown on the page
+            languages: [
+                { code: "en", name: "English" },
+                { code: "zh-Hans", name: "简体中文" },
+                { code: "fr", name: "Français" },
+                { code: "de", name: "Deutsch" },
+                { code: "it", name: "Italiano" },
+                { code: "ja", name: "日本語" },
+                { code: "pt", name: "Português" },
+                { code: "es", name: "Español" }
+            ]
+        };
+        // Replaces {minIOS}, {cameras} ... inside translated strings
+        const fill = str => str.replace(/\{(\w+)\}/g, (m, k) => APP_FACTS[k] ?? m);
+
+        // SoftwareApplication structured data, built from APP_FACTS so nothing is duplicated.
+        (function () {
+            const abs = p => new URL(p, location.href).href;
+            const ld = {
+                "@context": "https://schema.org",
+                "@type": "SoftwareApplication",
+                name: "ND Slow Shutter",
+                description: "Calculate the perfect shutter speed when using Neutral Density (ND) filters—focus on creativity, not math.",
+                applicationCategory: "MultimediaApplication",
+                operatingSystem: "iOS " + APP_FACTS.minIOS + " or later",
+                url: "https://apps.apple.com/us/app/nd-slow-shutter/id6747008686",
+                downloadUrl: "https://apps.apple.com/us/app/nd-slow-shutter/id6747008686",
+                image: abs("../assets/ND_slow_shutter/NDSS_icon.webp"),
+                screenshot: [1, 2, 3, 4, 5].map(n => abs("../assets/ND_slow_shutter/NDSS_screenshot_" + n + ".webp")),
+                inLanguage: APP_FACTS.languages.map(l => l.code),
+                author: { "@type": "Organization", name: "FoiaSoft" },
+                offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
+            };
+            const tag = document.createElement("script");
+            tag.type = "application/ld+json";
+            tag.textContent = JSON.stringify(ld);
+            document.head.appendChild(tag);
+        })();
+
+        const T = {
+            en: { navApps: "Apps", navAbout: "About", navContact: "Contact",
+                ndssKicker: "ND FILTERS MADE SIMPLE", ndssTitle: "ND Slow Shutter", ndssCategory: "iPhone · Photography",
+                ndssDesc1: "ND Slow Shutter helps you calculate the perfect shutter speed when using Neutral Density (ND) filters—so you can focus on creativity, not math.",
+                ndssDesc2: "Enter your base exposure and ND filter strength (ND1–ND20) to get precise results in seconds, with an optional countdown timer for long exposures.",
+                ndssDesc3: "Clean, fast interface designed for photographers of all levels. Shoot silky waterfalls, smooth seascapes, and motion blur with confidence.",
+                ndssScreenshots: "See ND Slow Shutter in action",
+                ndssCaption1: "Simple and intuitive interface", ndssCaption2: "Timer for longer exposures", ndssCaption3: "Help for using the app", ndssCaption4: "Long exposure and ND filter explanations", ndssCaption5: "Apple Watch version",
+                altHead: "ND Slow Shutter header", altHero: "ND Slow Shutter on iPhone", altBadge: "Download on the App Store", altShot: "ND Slow Shutter screenshot: ",
+                factOS: "iPhone & iPad", factFreeV: "Free", factFree: "to download, with an optional premium upgrade", factLangs: "app languages", factWatch: "Apple Watch", factWatchDetail: "Supported in premium version",
+                ucTitle: "Made for long exposures", ucIntro: "Calculate shutter speed and shoot with confidence.",
+                uc1t: "Instant Calculations", uc1d: "ND1–ND20 filter strength, precise results in seconds",
+                uc2t: "Built-in Timer", uc2d: "Optional countdown timer for long exposures",
+                uc3t: "Simple &amp; Intuitive", uc3d: "Clean interface for photographers of all levels",
+                uc4t: "Apple Watch Support", uc4d: "Control exposures and timer from your wrist (Premium)",
+                langTitle: "Speaks your language", langIntro: "ND Slow Shutter is available in these languages:", langNote: "This list refers to the app. This website is available in English and Italian.",
+                ctaTitle: "Ready to master long exposures?", ctaText: "Download ND Slow Shutter for iPhone."
+            },
+            it: { navApps: "App", navAbout: "Approccio", navContact: "Contatti",
+                ndssKicker: "FILTRI ND SENZA COMPLICAZIONI", ndssTitle: "ND Slow Shutter", ndssCategory: "iPhone · Fotografia",
+                ndssDesc1: "ND Slow Shutter ti aiuta a calcolare il tempo di otturazione perfetto quando usi filtri a densità neutra (ND), così puoi concentrarti sulla creatività, non sui calcoli.",
+                ndssDesc2: "Inserisci l'esposizione base e la forza del filtro ND (ND1–ND20) per ottenere risultati precisi in pochi secondi, con un timer conto alla rovescia opzionale per le lunghe esposizioni.",
+                ndssDesc3: "Interfaccia pulita e veloce pensata per fotografi di ogni livello. Ottieni cascate setose, mari lisci e mosso controllato con sicurezza.",
+                ndssScreenshots: "ND Slow Shutter in azione",
+                ndssCaption1: "Interfaccia semplice e intuitiva", ndssCaption2: "Timer per le esposizioni più lunghe", ndssCaption3: "Aiuto per l'utilizzo dell'app", ndssCaption4: "Spiegazioni su lunga esposizione e uso filtri ND", ndssCaption5: "Versione Apple Watch",
+                altHead: "Intestazione di ND Slow Shutter", altHero: "ND Slow Shutter su iPhone", altBadge: "Scarica su App Store", altShot: "Schermata di ND Slow Shutter: ",
+                factOS: "iPhone e iPad", factFreeV: "Gratis", factFree: "con upgrade premium opzionale", factLangs: "lingue dell'app", factWatch: "Apple Watch", factWatchDetail: "Supportato nella versione premium",
+                ucTitle: "Pensato per le lunghe esposizioni", ucIntro: "Calcola il tempo di scatto e scatta con sicurezza.",
+                uc1t: "Calcoli Istantanei", uc1d: "Filtri ND1–ND20, risultati precisi in pochi secondi",
+                uc2t: "Timer Integrato", uc2d: "Timer conto alla rovescia opzionale per le lunghe esposizioni",
+                uc3t: "Semplice e Intuitivo", uc3d: "Interfaccia pulita per fotografi di ogni livello",
+                uc4t: "Supporto Apple Watch", uc4d: "Controlla esposizioni e timer dal polso (Premium)",
+                langTitle: "Parla la tua lingua", langIntro: "ND Slow Shutter è disponibile in queste lingue:", langNote: "Questo elenco si riferisce all'app. Questo sito è disponibile in inglese e italiano.",
+                ctaTitle: "Pronto per le lunghe esposizioni?", ctaText: "Scarica ND Slow Shutter per iPhone."
+            }
+        };
+        for (const lang of ["en", "it"]) { try { Object.assign(T[lang], T_ABOUT_CONTACT[lang]); } catch(e) {} }
+        const urlLang = new URLSearchParams(location.search).get('lang');
+        let lang = urlLang || localStorage.getItem('lang') || 'en';
+        function setLang(x) {
+          lang = x;
+          localStorage.setItem('lang', x);
+          document.documentElement.lang = x;
+          document.querySelectorAll('[data-t]').forEach(el => {
+            const k = el.dataset.t;
+            if (T[x] && T[x][k] !== undefined) el.innerHTML = fill(T[x][k]);
+          });
+          const btn = document.getElementById('lang');
+          if (btn) btn.textContent = x === 'en' ? 'IT 🇮🇹' : 'EN 🇬🇧';
+          document.querySelectorAll('.appStoreBadge').forEach(badge => {
+            badge.src = x === 'it' ? '../assets/Download_on_the_App_Store_Badge_IT_RGB_blk_100317.svg' : '../assets/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg';
+          });
+          document.querySelectorAll('[data-alt]').forEach(img => {
+            const t = T[x] || {};
+            const cap = img.dataset.altCap ? fill(t[img.dataset.altCap] || '') : '';
+            img.alt = fill(t[img.dataset.alt] || '') + cap;
+          });
+          renderFacts();
+          document.querySelectorAll('a[href]').forEach(a => {
+            const h = a.getAttribute('href');
+            if (!h || h.startsWith('http') || h.startsWith('mailto:') || h.startsWith('#')) return;
+            let clean = h.replace(/[?&]lang=[^&]*/g, '').replace(/[?&]$/, '');
+            a.setAttribute('href', clean + (clean.includes('?') ? '&' : '?') + 'lang=' + x);
+          });
+        }
+        const btn = document.getElementById('lang');
+        if (btn) btn.onclick = () => {
+          const next = lang === 'en' ? 'it' : 'en';
+          setLang(next);
+          const u = location.href.replace(/[?&]lang=[^&]*/g, '').replace(/[?&]$/, '');
+          location.href = u + (u.includes('?') ? '&' : '?') + 'lang=' + next;
+        };
+        function renderFacts() {
+          const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+          set('factOS', 'iOS ' + APP_FACTS.minIOS + '+');
+          set('factLangs', APP_FACTS.languages.length);
+          const chips = document.getElementById('langChips');
+          if (chips && !chips.children.length) {
+            APP_FACTS.languages.forEach(l => {
+              const c = document.createElement('span');
+              c.className = 'chip';
+              c.lang = l.code;
+              c.textContent = l.name;
+              chips.appendChild(c);
+            });
+          }
+        }
+        setLang(lang);
+
+        const shots = [
+            { img: "../assets/ND_slow_shutter/NDSS_screenshot_1.webp", cap: "ndssCaption1" },
+            { img: "../assets/ND_slow_shutter/NDSS_screenshot_2.webp", cap: "ndssCaption2" },
+            { img: "../assets/ND_slow_shutter/NDSS_screenshot_3.webp", cap: "ndssCaption3" },
+            { img: "../assets/ND_slow_shutter/NDSS_screenshot_4.webp", cap: "ndssCaption4" },
+            { img: "../assets/ND_slow_shutter/NDSS_screenshot_5.webp", cap: "ndssCaption5" }
+        ];
+        let idx = 0;
+        const lb = document.getElementById("lightbox");
+        const strip = document.getElementById("screenshotstrip");
+        const lbImg = document.getElementById("lightboxImg");
+        const lbCap = document.getElementById("lightboxCaption");
+
+        // crea i dot sotto la strip
+        const dotsContainer = document.getElementById('stripDots');
+        shots.forEach((_, i) => {
+            const d = document.createElement('span');
+            d.className = 'dot';
+            if (i === idx) d.classList.add('active');
+            d.onclick = () => { idx = i; updateStrip(); };
+            dotsContainer.appendChild(d);
+        });
+
+        // sync dots con lo scroll della strip
+        let scrollTick;
+        strip.addEventListener('scroll', () => {
+            clearTimeout(scrollTick);
+            scrollTick = setTimeout(() => {
+                const stripRect = strip.getBoundingClientRect();
+                const centerX = stripRect.left + stripRect.width / 2;
+                let nearest = 0;
+                let minDist = Infinity;
+                [...strip.children].forEach((el, i) => {
+                    const r = el.getBoundingClientRect();
+                    const dist = Math.abs((r.left + r.width / 2) - centerX);
+                    if (dist < minDist) { minDist = dist; nearest = i; }
+                });
+                if (nearest !== idx) {
+                    idx = nearest;
+                    updateStrip();
+                }
+            }, 100);
+        }, { passive: true });
+
+        function updateStrip() {
+            [...strip.children].forEach((el, i) => {
+                el.classList.toggle("featured", i === idx);
+            });
+            updateDots();
+        }
+
+        function updateDots() {
+            const dots = document.getElementById('stripDots').children;
+            [...dots].forEach((d, i) => d.classList.toggle('active', i === idx));
+        }
+
+        function changeStrip(d) {
+            idx = (idx + d + shots.length) % shots.length;
+            updateStrip();
+            const el = strip.children[idx];
+            if (el) {
+                const rect = el.getBoundingClientRect();
+                const stripRect = strip.getBoundingClientRect();
+                const offset = rect.left - stripRect.left + strip.scrollLeft - (stripRect.width - rect.width) / 2;
+                strip.scrollTo({ left: offset, behavior: 'smooth' });
+            }
+        }
+
+        function openLightbox(i) {
+            idx = i;
+            lbImg.src = shots[idx].img;
+            lbImg.alt = (T[lang]?.altShot ?? '') + fill(T[lang]?.[shots[idx].cap] ?? '');
+            lbCap.textContent = fill(T[lang]?.[shots[idx].cap] ?? shots[idx].cap);
+            updateStrip();
+            lb.classList.add("is-open");
+            lb.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeLightbox() {
+            lb.classList.remove("is-open");
+            lb.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+        }
+
+        function changeImage(d) {
+            idx = (idx + d + shots.length) % shots.length;
+            lbImg.src = shots[idx].img;
+            lbImg.alt = (T[lang]?.altShot ?? '') + fill(T[lang]?.[shots[idx].cap] ?? '');
+            lbCap.textContent = fill(T[lang]?.[shots[idx].cap] ?? shots[idx].cap);
+            updateStrip();
+        }
+
+        lb.querySelector(".close").onclick = closeLightbox;
+        lb.addEventListener("click", e => { if (e.target === lb) closeLightbox(); });
+        document.addEventListener("keydown", e => {
+            if (!lb.classList.contains("is-open")) return;
+            if (e.key === "Escape") closeLightbox();
+            if (e.key === "ArrowLeft") changeImage(-1);
+            if (e.key === "ArrowRight") changeImage(1);
+        });
+
+        let touchStartX = 0;
+        lb.querySelector(".panel").addEventListener("touchstart", e => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+        lb.querySelector(".panel").addEventListener("touchend", e => {
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            if (Math.abs(dx) > 50) {
+                if (dx > 0) changeImage(-1);
+                else changeImage(1);
+            }
+        }, { passive: true });
+
+        loadFragment('../includes/about-contact.html', 'shared-sections').then(() => setLang(lang)).catch(err => {
+          console.error('Failed to load about-contact fragment:', err);
+        });
+    </script>
 </body>
+
 </html>
