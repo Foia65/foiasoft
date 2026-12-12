@@ -571,6 +571,10 @@
             .cta-band h2 {
                 font-size: 1.8rem
             }
+
+            .faq-item summary {
+                font-size: 1.08rem
+            }
         }
 
         footer {
@@ -697,13 +701,79 @@
                 background: var(--blue);
                 transform: scale(1.3)
             }
+        }
 
-            .section {
-                padding: 20px 0
-            }
+        .section {
+            padding: 20px 0
+        }
+        .faq-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .faq-item summary {
+            position: relative;
+            padding: 22px 54px 22px 24px;
+            font-weight: 700;
+            font-size: 1.18rem;
+            letter-spacing: -.02em;
+            line-height: 1.35;
+            cursor: pointer;
+            list-style: none;
+            background: var(--paper);
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item summary::after {
+            content: "+";
+            position: absolute;
+            right: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--blue);
+            line-height: 1;
+        }
+
+        .faq-item[open] summary::after {
+            content: "\2212";
+        }
+
+        .faq-item p {
+            padding: 0 22px 20px;
+            margin: 0;
+            color: var(--sub);
+            line-height: 1.6;
+        }
+
+        .faq-item summary h3 {
+            display: inline;
+            font: inherit;
+            margin: 0;
+        }
+
+        .faq-item a {
+            color: var(--blue);
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .faq-item a:hover {
+            color: var(--blue2);
         }
     </style>
     <link rel="stylesheet" href="../includes/about-contact.css">
+    <script id="faq-schema" type="application/ld+json"></script>
 </head>
 
 <body>
@@ -804,6 +874,45 @@
             </div>
             <div class="chips" id="langChips"></div>
         </section>
+        <section class="wrap section" id="faq" aria-labelledby="faq-heading">
+            <div class="headrow">
+                <h2 id="faq-heading" data-t="faqTitle">Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-grid">
+                <details class="faq-item">
+                    <summary data-t="faqQ1"><h3>What is depth of field (DoF) and how is it calculated?</h3></summary>
+                    <p data-t="faqA1">Depth of field is the distance between the nearest and farthest objects in a photo that appear acceptably sharp. Using standard thin-lens optics, Depth of Field Master calculates it from your focal length, aperture (f-number), subject distance, and your camera's circle of confusion (CoC). It then displays the near focus limit, far focus limit, total DoF, and exactly how much sharpness extends in front of and behind your subject.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ2"><h3>How do aperture, focal length, and subject distance affect depth of field?</h3></summary>
+                    <p data-t="faqA2">A lower f-number (such as f/1.8) creates a shallower depth of field, while a higher f-number (such as f/11) creates a deeper one. Standing closer to your subject also narrows the in-focus zone, whereas stepping back widens it. Longer focal lengths produce a shallower depth of field when shooting from the same spot—and even if you step back to keep the subject the same size in the frame, background blur still appears stronger. Depth of Field Master lets you adjust aperture, focal length, and distance with interactive wheel pickers to see the effect immediately.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ3"><h3>What does it mean when the far limit shows "Infinity"?</h3></summary>
+                    <p data-t="faqA3">When you focus at or beyond the hyperfocal distance, the far limit extends to infinity—meaning everything from the near limit all the way to the horizon stays acceptably sharp. Depth of Field Master displays "Infinity" for the far limit whenever this threshold is reached, helping landscape and architectural photographers maximize front-to-back sharpness without guessing where to focus.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ4"><h3>How does sensor size (Full Frame, APS-C, Micro 4/3, Medium Format) affect depth of field?</h3></summary>
+                    <p data-t="faqA4">Sensor size determines the camera's circle of confusion (CoC) and crop factor, both of which affect depth of field. At the same framing and aperture, a larger sensor requires a longer focal length (or closer camera distance), producing a noticeably shallower depth of field than a smaller sensor. Depth of Field Master includes over 250 camera profiles across Full Frame, APS-C, Micro 4/3, Medium Format, Super 35, 1-inch, and more, automatically applying the right CoC for your gear.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ5"><h3>What is the difference between near limit, far limit, and total depth of field?</h3></summary>
+                    <p data-t="faqA5">The near limit is the closest distance from the camera that remains acceptably sharp, and the far limit is the farthest distance that remains sharp (up to infinity). Total depth of field is the span between the near and far limits—your complete zone of acceptable focus. Because sharpness rarely splits evenly around your focus point (often falling roughly one-third in front and two-thirds behind at typical distances, and closer to 50/50 at macro range), the app breaks down both the front and rear distances alongside the total DoF.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ6"><h3>Does Depth of Field Master calculate results in real time?</h3></summary>
+                    <p data-t="faqA6">Yes. Every focus value updates instantaneously as you adjust your camera, focal length, aperture, or subject distance using the interactive wheel pickers—there is no \"calculate\" button to press, and the app works completely offline so you can test different setups on location in seconds.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ7"><h3>Is Depth of Field Master free?</h3></summary>
+                    <p data-t="faqA7">Yes — Depth of Field Master is free to download with basic functionality. A Premium version with additional features is available as a one-time purchase, with no subscription required. For current pricing, please check the <a href="https://apps.apple.com/us/app/depth-of-field-master/id6746701993" target="_blank" rel="noopener">App Store</a>.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ8"><h3>What do I get with Premium?</h3></summary>
+                    <p data-t="faqA8">Premium unlocks a wider range of focal lengths and aperture values, the ability to choose any camera model from more than 250 options (instead of generic Full Frame or APS-C options only), the option to switch between metric and imperial units, and an ads-free experience.</p>
+                </details>
+            </div>
+        </section>
         <section class="wrap section">
             <div class="cta-band">
                 <h2 data-t="ctaTitle">Ready to take control of your focus?</h2>
@@ -873,7 +982,7 @@
             uc3t: "Macro", uc3d: "At close range the sharp zone can be a few millimetres thin. Check it before you shoot.",
             uc4t: "Wildlife", uc4d: "With long lenses and distant subjects, know how much of the animal will really be sharp.",
             langTitle: "Speaks your language", langIntro: "Depth of Field Master is available in these languages:", langNote: "This list refers to the app. This website is available in English and Italian.",
-            ctaTitle: "Ready to take control of your focus?", ctaText: "Download Depth of Field Master for iPhone and iPad."
+            ctaTitle: "Ready to take control of your focus?", ctaText: "Download Depth of Field Master for iPhone and iPad.", faqTitle: "Frequently Asked Questions", faqQ1: "What is depth of field (DoF) and how is it calculated?", faqA1: "Depth of field is the distance between the nearest and farthest objects in a photo that appear acceptably sharp. Using standard thin-lens optics, Depth of Field Master calculates it from your focal length, aperture (f-number), subject distance, and your camera's circle of confusion (CoC). It then displays the near focus limit, far focus limit, total DoF, and exactly how much sharpness extends in front of and behind your subject.", faqQ2: "How do aperture, focal length, and subject distance affect depth of field?", faqA2: "A lower f-number (such as f/1.8) creates a shallower depth of field, while a higher f-number (such as f/11) creates a deeper one. Standing closer to your subject also narrows the in-focus zone, whereas stepping back widens it. Longer focal lengths produce a shallower depth of field when shooting from the same spot—and even if you step back to keep the subject the same size in the frame, background blur still appears stronger. Depth of Field Master lets you adjust aperture, focal length, and distance with interactive wheel pickers to see the effect immediately.", faqQ3: "What does it mean when the far limit shows \"Infinity\"?", faqA3: "When you focus at or beyond the hyperfocal distance, the far limit extends to infinity—meaning everything from the near limit all the way to the horizon stays acceptably sharp. Depth of Field Master displays \"Infinity\" for the far limit whenever this threshold is reached, helping landscape and architectural photographers maximize front-to-back sharpness without guessing where to focus.", faqQ4: "How does sensor size (Full Frame, APS-C, Micro 4/3, Medium Format) affect depth of field?", faqA4: "Sensor size determines the camera's circle of confusion (CoC) and crop factor, both of which affect depth of field. At the same framing and aperture, a larger sensor requires a longer focal length (or closer camera distance), producing a noticeably shallower depth of field than a smaller sensor. Depth of Field Master includes over 250 camera profiles across Full Frame, APS-C, Micro 4/3, Medium Format, Super 35, 1-inch, and more, automatically applying the right CoC for your gear.", faqQ5: "What is the difference between near limit, far limit, and total depth of field?", faqA5: "The near limit is the closest distance from the camera that remains acceptably sharp, and the far limit is the farthest distance that remains sharp (up to infinity). Total depth of field is the span between the near and far limits—your complete zone of acceptable focus. Because sharpness rarely splits evenly around your focus point (often falling roughly one-third in front and two-thirds behind at typical distances, and closer to 50/50 at macro range), the app breaks down both the front and rear distances alongside the total DoF.", faqQ6: "Does Depth of Field Master calculate results in real time?", faqA6: "Yes. Every focus value updates instantaneously as you adjust your camera, focal length, aperture, or subject distance using the interactive wheel pickers—there is no \"calculate\" button to press, and the app works completely offline so you can test different setups on location in seconds.", faqQ7: "Is Depth of Field Master free?", faqA7: "Yes — Depth of Field Master is free to download with basic functionality. A Premium version with additional features is available as a one-time purchase, with no subscription required. For current pricing, please check the <a href=\"https://apps.apple.com/us/app/depth-of-field-master/id6746701993\" target=\"_blank\" rel=\"noopener\">App Store</a>.", faqQ8: "What do I get with Premium?", faqA8: "Premium unlocks a wider range of focal lengths and aperture values, the ability to choose any camera model from more than 250 options (instead of generic Full Frame or APS-C options only), the option to switch between metric and imperial units, and an ads-free experience."
         },
             it: { navApps: "App", navAbout: "Approccio", navContact: "Contatti",                             dofKicker: "Domina la tua messa a fuoco", dofTitle: "Depth of Field Master", dofCategory: "iPhone · Fotografia", dofDesc1: "Depth of Field Master è uno strumento indispensabile per i fotografi che desiderano un controllo preciso della messa a fuoco e della profondità di campo.", dofDesc2: "Seleziona semplicemente il tipo di sensore della tua fotocamera, la lunghezza focale, l'apertura del diaframma e la distanza dal soggetto per calcolare istantaneamente i limiti di messa a fuoco anteriore e posteriore, la profondità di campo totale e la distribuzione della nitidezza davanti e dietro il soggetto.", dofDesc3: "Che tu stia fotografando paesaggi, ritratti, macro o fauna selvatica, Depth of Field Master ti aiuta a prendere decisioni creative consapevoli prima di premere il pulsante di scatto.", dofScreenshots: "DoF Master in azione", 
             dofCaption1: "Controlli chiari e intuitivi", dofCaption2: "Scegli tra oltre {cameras} modelli di fotocamera", dofCaption3: "Impara a usare l'app", dofCaption4: "Informazioni tecniche dettagliate",
@@ -885,7 +994,7 @@
             uc3t: "Macro", uc3d: "A distanza ravvicinata la zona nitida può essere spessa pochi millimetri. Verificala prima di scattare.",
             uc4t: "Fauna selvatica", uc4d: "Con teleobiettivi e soggetti lontani, scopri quanta parte dell'animale sarà davvero nitida.",
             langTitle: "Parla la tua lingua", langIntro: "Depth of Field Master è disponibile in queste lingue:", langNote: "Questo elenco si riferisce all'app. Questo sito è disponibile in inglese e italiano.",
-            ctaTitle: "Pronto a dominare la tua messa a fuoco?", ctaText: "Scarica Depth of Field Master per iPhone e iPad."
+            ctaTitle: "Pronto a dominare la tua messa a fuoco?", ctaText: "Scarica Depth of Field Master per iPhone e iPad.", faqTitle: "Domande frequenti", faqQ1: "Cos'è la profondità di campo (DoF) e come viene calcolata?", faqA1: "La profondità di campo è la distanza tra l'oggetto più vicino e quello più lontano in una fotografia che appaiono sufficientemente nitidi. Basandosi sui principi dell'ottica delle lenti sottili, Depth of Field Master calcola tale valore a partire dalla lunghezza focale, dall'apertura (numero f), dalla distanza dal soggetto e dal circolo di confusione (CoC) della propria fotocamera. L'app fornisce quindi il limite di messa a fuoco più vicino, quello più lontano, la profondità di campo totale e l'esatta estensione della nitidezza davanti e dietro il soggetto.", faqQ2: "Come influenzano la profondità di campo apertura, lunghezza focale e distanza del soggetto?", faqA2: "Un numero f più basso (come f/1.8) crea una profondità di campo più ridotta, mentre un numero f più alto (come f/11) ne crea una più profonda. Stare più vicino al soggetto restringe anche la zona a fuoco, mentre allontanarsi la allarga. Le focali più lunghe producono una profondità di campo più ridotta quando si scatta dallo stesso punto, e anche se ti allontani per mantenere il soggetto della stessa dimensione nell'inquadratura, lo sfondo sfocato appare comunque più forte. Depth of Field Master ti consente di simulare apertura, lunghezza focale e distanza con selettori interattivi per vedere l'effetto immediatamente.", faqQ3: "Cosa significa quando il limite lontano mostra \"Infinito\"?", faqA3: "Quando si mette a fuoco alla distanza iperfocale o oltre, il limite lontano si estende fino all'infinito: ciò significa che tutto, dal limite vicino fino all'orizzonte, risulterà sufficientemente nitido. Depth of Field Master indica \"Infinito\" come limite lontano ogni volta che viene raggiunta questa soglia, aiutando i fotografi paesaggisti e di architettura a massimizzare la nitidezza su tutto il piano dell'inquadratura, senza dover tirare a indovinare il punto su cui focalizzare.", faqQ4: "Come influisce la dimensione del sensore (Full Frame, APS-C, Micro 4/3, Medio Formato) sulla profondità di campo?", faqA4: "La dimensione del sensore determina il circolo di confusione (CoC) e il fattore di ritaglio della fotocamera, entrambi influenzano la profondità di campo. Con la stessa inquadratura e apertura, un sensore più grande richiede una lunghezza focale più lunga (o una distanza dalla fotocamera più ravvicinata), producendo una profondità di campo notevolmente più ridotta rispetto a un sensore più piccolo. Depth of Field Master include oltre 250 profili di fotocamera tra Full Frame, APS-C, Micro 4/3, Medio Formato, Super 35, 1 pollice e molti altri, applicando automaticamente il CoC corretto per la tua attrezzatura.", faqQ5: "Qual è la differenza tra limite vicino, limite lontano e profondità di campo totale?", faqA5: "Il limite vicino è la distanza minima dalla fotocamera entro la quale l'immagine rimane sufficientemente nitida, mentre il limite lontano è la distanza massima che mantiene tale nitidezza (fino all'infinito). La profondità di campo complessiva è l'intervallo compreso tra questi due limiti: ovvero l'intera zona in cui la messa a fuoco è considerata accettabile. Poiché la nitidezza raramente si distribuisce in modo uniforme attorno al punto di messa a fuoco (spesso, a distanze comuni, si ripartisce per circa un terzo davanti e due terzi dietro, mentre nel caso della macrofotografia la suddivisione è più vicina al 50/50), l'applicazione indica separatamente le distanze relative alla zona anteriore e a quella posteriore, oltre alla profondità di campo totale.", faqQ6: "Depth of Field Master calcola i risultati in tempo reale?", faqA6: "Sì. Tutti i valori di messa a fuoco si aggiornano istantaneamente mentre regoli fotocamera, lunghezza focale, apertura o distanza dal soggetto tramite i selettori a rotella interattivi: non c'è alcun pulsante \"calcola\" da premere e l'app funziona anche completamente offline, permettendoti di provare diverse impostazioni sul campo in pochi secondi.", faqQ7: "Depth of Field Master è gratuito?", faqA7: "Sì, Depth of Field Master è scaricabile gratuitamente e offre funzionalità di base. È disponibile una versione Premium con funzioni aggiuntive, acquistabile con un pagamento una tantum; non è richiesto alcun abbonamento. Per conoscere il prezzo attuale, consulta la pagina di Depth of Field Master sull'<a href=\"https://apps.apple.com/us/app/depth-of-field-master/id6746701993\" target=\"_blank\" rel=\"noopener\">App Store</a>.", faqQ8: "Cosa ottengo con Premium?", faqA8: "La versione Premium sblocca una gamma più ampia di lunghezze focali e valori di apertura, la possibilità di scegliere qualsiasi modello di fotocamera tra più di 250 opzioni (invece dei soli profili generici Full Frame o APS-C), la possibilità di passare tra unità metriche e imperiali e un'esperienza senza pubblicità."
         }
         };
         for (const lang of ["en", "it"]) { try { Object.assign(T[lang], T_ABOUT_CONTACT[lang]); } catch(e) {} }
@@ -910,6 +1019,7 @@
             img.alt = fill(t[img.dataset.alt] || '') + cap;
           });
           renderFacts();
+          updateFaqSchema(x);
           document.querySelectorAll('a[href]').forEach(a => {
             const h = a.getAttribute('href');
             if (!h || h.startsWith('http') || h.startsWith('mailto:') || h.startsWith('#')) return;
@@ -941,6 +1051,58 @@
           }
         }
         setLang(lang);
+
+        function updateFaqSchema(currentLang) {
+            const stripHtml = (s) => String(s ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+            const schema = {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ1,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA1) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ2,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA2) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ3,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA3) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ4,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA4) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ5,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA5) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ6,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA6) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ7,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA7) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ8,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA8) }
+                    }
+                ]
+            };
+            const el = document.getElementById('faq-schema');
+            if (el) el.textContent = JSON.stringify(schema, null, 2);
+        }
 
         const shots = [
             { img: "../assets/Depth_of_Field_Master/DOF_screenshot_1.webp", cap: "dofCaption1" },
