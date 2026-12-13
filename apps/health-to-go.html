@@ -692,9 +692,9 @@
         </section>
         <section class="wrap section facts-sec">
             <div class="facts">
-                <div class="fact"><b id="factOS"></b><span data-t="factOS">iOS version</span></div>
-                <div class="fact"><b id="factParams"></b><span data-t="factParams">parameters to explore</span></div>
-                <div class="fact"><b id="factCats"></b><span data-t="factCats">categories</span></div>
+                <div class="fact"><b>iOS 17.6+</b><span data-t="factOS">iOS version</span></div>
+                <div class="fact"><b>20</b><span data-t="factParams">parameters to explore</span></div>
+                <div class="fact"><b>5</b><span data-t="factCats">categories</span></div>
                 <div class="fact"><b data-t="factFreeV">Free</b><span data-t="factFree">to download, with an optional premium upgrade</span></div>
             </div>
         </section>
@@ -856,10 +856,6 @@
         });
 
         function renderFacts() {
-            const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-            set('factOS', 'iOS ' + APP_FACTS.minIOS + '+');
-            set('factParams', APP_FACTS.params);
-            set('factCats', APP_FACTS.categories);
         }
         renderFacts();
 

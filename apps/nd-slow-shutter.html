@@ -736,9 +736,9 @@
         </section>
         <section class="wrap section facts-sec">
             <div class="facts">
-                <div class="fact"><b id="factOS"></b><span data-t="factOS">iPhone & iPad</span></div>
+                <div class="fact"><b>iOS 17.6+</b><span data-t="factOS">iPhone & iPad</span></div>
                 <div class="fact"><b data-t="factFreeV">Free</b><span data-t="factFree">to download, with an optional premium upgrade</span></div>
-                <div class="fact"><b id="factLangs"></b><span data-t="factLangs">app languages</span></div>
+                <div class="fact"><b>8</b><span data-t="factLangs">app languages</span></div>
                 <div class="fact"><b data-t="factWatch">Apple Watch</b><span data-t="factWatchDetail">Supported in premium version</span></div>
             </div>
         </section>
@@ -939,8 +939,6 @@
         };
         function renderFacts() {
           const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-          set('factOS', 'iOS ' + APP_FACTS.minIOS + '+');
-          set('factLangs', APP_FACTS.languages.length);
           const chips = document.getElementById('langChips');
           if (chips && !chips.children.length) {
             APP_FACTS.languages.forEach(l => {

@@ -526,6 +526,10 @@
             .usecases {
                 grid-template-columns: repeat(2, 1fr)
             }
+
+            .faq-item summary {
+                font-size: 1.08rem
+            }
         }
 
         @media(max-width:580px) {
@@ -695,8 +699,75 @@
                 padding: 20px 0
             }
         }
+
+        .faq-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .faq-item summary {
+            position: relative;
+            padding: 22px 54px 22px 24px;
+            font-weight: 700;
+            font-size: 1.18rem;
+            letter-spacing: -.02em;
+            line-height: 1.35;
+            cursor: pointer;
+            list-style: none;
+            background: var(--paper);
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item summary::after {
+            content: "+";
+            position: absolute;
+            right: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--blue);
+            line-height: 1;
+        }
+
+        .faq-item[open] summary::after {
+            content: "\2212";
+        }
+
+        .faq-item p {
+            padding: 0 22px 20px;
+            margin: 0;
+            color: var(--sub);
+            line-height: 1.6;
+        }
+
+        .faq-item summary h3 {
+            display: inline;
+            font: inherit;
+            margin: 0;
+        }
+
+        .faq-item a {
+            color: var(--blue);
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .faq-item a:hover {
+            color: var(--blue2);
+        }
     </style>
     <link rel="stylesheet" href="../includes/about-contact.css">
+    <script id="faq-schema" type="application/ld+json"></script>
 </head>
 
 <body>
@@ -730,8 +801,8 @@
         </section>
         <section class="wrap section facts-sec">
             <div class="facts">
-                <div class="fact"><b id="factOS"></b><span data-t="factOS">iPhone &amp; iPad</span></div>
-                <div class="fact"><b id="factTransLangs"></b><span data-t="factTransLangs">transcription languages</span></div>
+                <div class="fact"><b>iOS 26.5+</b><span data-t="factOS">iPhone &amp; iPad</span></div>
+                <div class="fact"><b>22+</b><span data-t="factTransLangs">transcription languages</span></div>
                 <div class="fact"><b data-t="factFreeV">Free</b><span data-t="factFree">to download, with an optional premium upgrade</span></div>
                 <div class="fact"><b data-t="factPrivacyV">Zero cloud</b><span data-t="factPrivacy">Privacy on-device</span></div>
             </div>
@@ -807,6 +878,45 @@
             </div>
             <div class="chips" id="langChips"></div>
         </section>
+        <section class="wrap section" id="faq" aria-labelledby="faq-heading">
+            <div class="headrow">
+                <h2 id="faq-heading" data-t="faqTitle">Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-grid">
+                <details class="faq-item">
+                    <summary data-t="faqQ1"><h3>Does VoiceSafe work offline, and where are my recordings stored?</h3></summary>
+                    <p data-t="faqA1">VoiceSafe processes everything on your device using Apple's on-device Speech framework. Recordings and transcriptions are stored locally on your iPhone or iPad — nothing is uploaded to a cloud server or external third party. You can record and transcribe without an internet connection, and your private conversations never leave your device.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ2"><h3>Why is my transcription wrong or inaccurate?</h3></summary>
+                    <p data-t="faqA2">Transcription accuracy depends on selecting the correct language before you start. VoiceSafe uses Apple's on-device Speech framework, which does not detect the spoken language automatically — you must choose the matching language explicitly for each recording. If you transcribe English audio with Italian selected (or vice versa), the result will be incorrect or garbled. Make sure the selected language matches the language actually spoken in the recording.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ3"><h3>How do I manage bookmarks in VoiceSafe?</h3></summary>
+                    <p data-t="faqA3">Tap during a recording to mark an important moment at the current position. After recording, you can tap a bookmark to jump straight to that point in the audio. Bookmarks can be renamed or deleted, and you can add new ones to a recording at any time.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ4"><h3>Do I need to download language models before transcribing?</h3></summary>
+                    <p data-t="faqA4">Sometimes. VoiceSafe downloads any missing Apple speech recognition model for the language you select, so the first transcription in a new language may take a moment while the model installs. Once downloaded, the model stays on your device and transcription works fully offline. Make sure you have an internet connection the first time you use a language, and enough free storage on your device for the model.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ5"><h3>Can I export and share my recordings and transcripts?</h3></summary>
+                    <p data-t="faqA5">Yes. You can share your audio files together with any available transcript and bookmarks. Sharing is useful for sending interview recordings, lecture notes, or meeting minutes to others.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ6"><h3>Does VoiceSafe collect personal data or send recordings to a server?</h3></summary>
+                    <p data-t="faqA6">No. VoiceSafe follows a privacy-first approach. All recordings, transcriptions, bookmarks, and app settings stay on your device and are deleted automatically when you uninstall the app. Nothing is transmitted to any server or third party, and the app complies with GDPR and CCPA requirements by design.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ7"><h3>Is VoiceSafe free?</h3></summary>
+                    <p data-t="faqA7">Yes. VoiceSafe is free to download and use. You can record audio, add bookmarks, transcribe recordings, and organize files in folders at no cost. To remove usage limits you can upgrade to Premium with a single one-time payment — there are no subscriptions. For current pricing, please check the <a href="https://apps.apple.com/us/app/voicesafe/id6797930294" target="_blank" rel="noopener">App Store</a>.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ8"><h3>What do I get with Premium?</h3></summary>
+                    <p data-t="faqA8">Premium removes all usage limits with a one-time payment (no recurring subscription). You get endless recording without time limits, unlimited bookmarks per recording, unlimited voice-to-text transcriptions, and unrestricted sharing of audio files, bookmarks, and transcripts.</p>
+                </details>
+            </div>
+        </section>
         <section class="wrap section">
             <div class="cta-band">
                 <h2 data-t="ctaTitle">Ready to record privately?</h2>
@@ -870,7 +980,7 @@
             uc3t: "Interviews", uc3d: "Capture every word and transcribe offline, wherever you are. Your sources' voices never touch the cloud.",
             uc4t: "Legal & Medical", uc4d: "Record sensitive conversations with 100% on-device processing, no account and no cloud. Confidential by design.",
             langTitle: "Speaks your language", langIntro: "VoiceSafe is available in these languages:", langNote: "This list refers to the app. This website is available in English and Italian.",
-            ctaTitle: "Ready to record privately?", ctaText: "Download VoiceSafe for iPhone."
+            ctaTitle: "Ready to record privately?", ctaText: "Download VoiceSafe for iPhone.", faqTitle: "Frequently Asked Questions", faqQ1: "Does VoiceSafe work offline, and where are my recordings stored?", faqA1: "VoiceSafe processes everything on your device using Apple's on-device Speech framework. Recordings and transcriptions are stored locally on your iPhone or iPad — nothing is uploaded to a cloud server or external third party. You can record and transcribe without an internet connection, and your private conversations never leave your device.", faqQ2: "Why is my transcription wrong or inaccurate?", faqA2: "Transcription accuracy depends on selecting the correct language before you start. VoiceSafe uses Apple's on-device Speech framework, which does not detect the spoken language automatically — you must choose the matching language explicitly for each recording. If you transcribe English audio with Italian selected (or vice versa), the result will be incorrect or garbled. Make sure the selected language matches the language actually spoken in the recording.", faqQ3: "How do I manage bookmarks in VoiceSafe?", faqA3: "Tap during a recording to mark an important moment at the current position. After recording, you can tap a bookmark to jump straight to that point in the audio. Bookmarks can be renamed or deleted, and you can add new ones to a recording at any time.", faqQ4: "Do I need to download language models before transcribing?", faqA4: "Sometimes. VoiceSafe downloads any missing Apple speech recognition model for the language you select, so the first transcription in a new language may take a moment while the model installs. Once downloaded, the model stays on your device and transcription works fully offline. Make sure you have an internet connection the first time you use a language, and enough free storage on your device for the model.", faqQ5: "Can I export and share my recordings and transcripts?", faqA5: "Yes. You can share your audio files together with any available transcript and bookmarks. Sharing is useful for sending interview recordings, lecture notes, or meeting minutes to others.", faqQ6: "Does VoiceSafe collect personal data or send recordings to a server?", faqA6: "No. VoiceSafe follows a privacy-first approach. All recordings, transcriptions, bookmarks, and app settings stay on your device and are deleted automatically when you uninstall the app. Nothing is transmitted to any server or third party, and the app complies with GDPR and CCPA requirements by design.", faqQ7: "Is VoiceSafe free?", faqA7: "Yes. VoiceSafe is free to download and use. You can record audio, add bookmarks, transcribe recordings, and organize files in folders at no cost. To remove usage limits you can upgrade to Premium with a single one-time payment — there are no subscriptions. For current pricing, please check the <a href=\"https://apps.apple.com/us/app/voicesafe/id6797930294\" target=\"_blank\" rel=\"noopener\">App Store</a>.", faqQ8: "What do I get with Premium?", faqA8: "Premium removes all usage limits with a one-time payment (no recurring subscription). You get endless recording without time limits, unlimited bookmarks per recording, unlimited voice-to-text transcriptions, and unrestricted sharing of audio files, bookmarks, and transcripts."
         },
             it: { navApps: "App", navAbout: "Approccio", navContact: "Contatti",             vsKicker: "REGISTRA. TRASCRIVI. ORGANIZZA.", vsTitle: "VoiceSafe", vsCategory: "iPhone · Produttività", vsDesc1: "VoiceSafe è il registratore vocale pensato per chi tiene alla privacy quanto alla produttività. Che tu stia registrando riunioni, lezioni, interviste o memo personali — i tuoi audio e le trascrizioni non lasciano mai il tuo dispositivo.", vsDesc2: "Registra privatamente, aggiungi segnalibri live durante la cattura, trascrivi offline e organizza tutto in cartelle — il tutto senza connessione internet né account.", vsDesc3: "Nessun cloud, nessun abbonamento, nessun tracciamento. VoiceSafe elabora tutto sul dispositivo e tiene i tuoi dati vocali solo tuoi.",             vsScreenshots: "VoiceSafe in azione", vsCaption1: "Registra privatamente sul tuo dispositivo", vsCaption2: "Segnalibri live durante la registrazione", vsCaption3: "Trascrivi offline, ovunque", vsCaption4: "Organizza con le cartelle", vsCaption5: "Esporta audio + trascrizione + segnalibri", vsCaption6: "Acquisto una tantum, nessun abbonamento", altHead: "Intestazione di VoiceSafe", altHero: "VoiceSafe su iPhone", altBadge: "Scarica su App Store", altShot: "Schermata di VoiceSafe: ",
             factOS: "iPhone e iPad", factTransLangs: "lingue di trascrizione", factFreeV: "Gratis", factFree: "con upgrade premium opzionale", factPrivacyV: "Zero cloud", factPrivacy: "Privacy sul dispositivo",
@@ -880,7 +990,7 @@
             uc3t: "Interviste", uc3d: "Cattura ogni parola e trascrivi offline, ovunque tu sia. Le voci dei tuoi interlocutori non toccano mai il cloud.",
             uc4t: "Legale e Medico", uc4d: "Registra conversazioni sensibili con elaborazione al 100% sul dispositivo, nessun account e nessun cloud. Hai il pieno controllo sui tuoi dati.",
             langTitle: "Parla la tua lingua", langIntro: "VoiceSafe è disponibile in queste lingue:", langNote: "Questo elenco si riferisce all'app. Questo sito è disponibile in inglese e italiano.",
-            ctaTitle: "Pronto a registrare in privato?", ctaText: "Scarica VoiceSafe per iPhone."
+            ctaTitle: "Pronto a registrare in privato?", ctaText: "Scarica VoiceSafe per iPhone.", faqTitle: "Domande frequenti", faqQ1: "VoiceSafe funziona offline? Dove vengono archiviate le mie registrazioni?", faqA1: "VoiceSafe elabora tutto direttamente sul tuo dispositivo, utilizzando il framework di riconoscimento vocale (Speech) di Apple. Le registrazioni e le trascrizioni vengono salvate localmente sul tuo iPhone o iPad; nessun dato viene caricato su server cloud o condiviso con terze parti. Puoi registrare e trascrivere anche senza una connessione internet: le tue conversazioni private non lasciano mai il tuo dispositivo.", faqQ2: "Perché la trascrizione risulta errata o imprecisa?", faqA2: "La precisione della trascrizione dipende dalla selezione della lingua corretta prima dell'avvio. VoiceSafe utilizza il framework di riconoscimento vocale di Apple, che non rileva automaticamente la lingua parlata: è necessario selezionare esplicitamente la lingua corrispondente per ogni registrazione. Se provi a trascrivere un audio in inglese avendo impostato l'italiano (o viceversa), il risultato sarà errato o incomprensibile. Assicurati sempre che la lingua selezionata corrisponda a quella effettivamente parlata nella registrazione.", faqQ3: "Come posso gestire i segnalibri (bookmark) in VoiceSafe?", faqA3: "Durante una registrazione, tocca lo schermo per inserire un segnalibro in corrispondenza di un momento importante. Una volta terminata la registrazione, puoi toccare un segnalibro per passare direttamente a quel punto specifico dell'audio. I segnalibri possono essere rinominati o eliminati; inoltre, puoi aggiungerne di nuovi a una registrazione in qualsiasi momento.", faqQ4: "È necessario scaricare dei modelli linguistici prima di effettuare una trascrizione?", faqA4: "A volte. VoiceSafe scarica automaticamente il modello di riconoscimento vocale di Apple relativo alla lingua scelta; pertanto, la prima trascrizione in una nuova lingua potrebbe richiedere qualche istante per l'installazione del modello. Una volta scaricato, il modello rimane sul dispositivo, consentendo di effettuare trascrizioni completamente offline. Assicurati di disporre di una connessione internet al primo utilizzo di una determinata lingua e di avere abbastanza spazio di archiviazione sul dispositivo per il modello.", faqQ5: "È possibile esportare e condividere le registrazioni e le trascrizioni?", faqA5: "Sì. Puoi condividere i tuoi file audio insieme alle relative trascrizioni e ai segnalibri. Questa funzione è utile, ad esempio, per inviare a terzi registrazioni di interviste, appunti di lezioni o verbali di riunioni.", faqQ6: "VoiceSafe raccoglie dati personali o invia le registrazioni a un server?", faqA6: "No. VoiceSafe adotta un approccio che mette la privacy al primo posto. Tutte le registrazioni, le trascrizioni, i segnalibri e le impostazioni dell'app rimangono sul tuo dispositivo e vengono eliminati automaticamente nel momento in cui disinstalli l'applicazione. Nessun dato viene trasmesso a server o a terze parti; inoltre, l'app è conforme ai requisiti del GDPR e del CCPA fin dalla sua progettazione.", faqQ7: "VoiceSafe è gratuita?", faqA7: "Sì. VoiceSafe è gratuita da scaricare e utilizzare. Puoi registrare audio, aggiungere segnalibri, trascrivere le registrazioni e organizzare i file in cartelle senza alcun costo. Per rimuovere i limiti di utilizzo, puoi passare alla versione Premium con un pagamento unico: non sono previsti abbonamenti. Per conoscere il prezzo attuale, consulta l'<a href=\"https://apps.apple.com/us/app/voicesafe/id6797930294\" target=\"_blank\" rel=\"noopener\">App Store</a>.", faqQ8: "Cosa include la versione Premium?", faqA8: "La versione Premium rimuove tutti i limiti di utilizzo tramite un pagamento unico (senza abbonamenti ricorrenti). Avrai a disposizione registrazioni illimitate senza vincoli di durata, un numero illimitato di segnalibri per ogni registrazione, trascrizioni vocali illimitate e la possibilità di condividere liberamente file audio, segnalibri e trascrizioni."
         }
         };
         for (const lang of ["en", "it"]) { try { Object.assign(T[lang], T_ABOUT_CONTACT[lang]); } catch(e) {} }
@@ -905,6 +1015,7 @@
             img.alt = fill(t[img.dataset.alt] || '') + cap;
           });
           renderFacts();
+          updateFaqSchema(x);
           document.querySelectorAll('a[href]').forEach(a => {
             const h = a.getAttribute('href');
             if (!h || h.startsWith('http') || h.startsWith('mailto:') || h.startsWith('#')) return;
@@ -921,8 +1032,6 @@
         };
         function renderFacts() {
           const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-          set('factOS', 'iOS ' + APP_FACTS.minIOS + '+');
-          set('factTransLangs', APP_FACTS.transcriptionLanguages + '+');
           const chips = document.getElementById('langChips');
           if (chips && !chips.children.length) {
             APP_FACTS.languages.forEach(l => {
@@ -935,6 +1044,58 @@
           }
         }
         setLang(lang);
+
+        function updateFaqSchema(currentLang) {
+            const stripHtml = (s) => String(s ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+            const schema = {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ1,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA1) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ2,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA2) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ3,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA3) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ4,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA4) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ5,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA5) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ6,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA6) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ7,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA7) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ8,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA8) }
+                    }
+                ]
+            };
+            const el = document.getElementById('faq-schema');
+            if (el) el.textContent = JSON.stringify(schema, null, 2);
+        }
 
         const shots = [
             { img: "../assets/VoiceSafe/VoiceSafe_screenshot_1.webp", cap: "vsCaption1" },
