@@ -526,6 +526,10 @@
             .usecases {
                 grid-template-columns: repeat(2, 1fr)
             }
+
+            .faq-item summary {
+                font-size: 1.08rem
+            }
         }
 
         @media(max-width:580px) {
@@ -701,8 +705,75 @@
                 padding: 20px 0
             }
         }
+
+        .faq-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .faq-item summary {
+            position: relative;
+            padding: 22px 54px 22px 24px;
+            font-weight: 700;
+            font-size: 1.18rem;
+            letter-spacing: -.02em;
+            line-height: 1.35;
+            cursor: pointer;
+            list-style: none;
+            background: var(--paper);
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item summary::after {
+            content: "+";
+            position: absolute;
+            right: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--blue);
+            line-height: 1;
+        }
+
+        .faq-item[open] summary::after {
+            content: "\2212";
+        }
+
+        .faq-item p {
+            padding: 0 22px 20px;
+            margin: 0;
+            color: var(--sub);
+            line-height: 1.6;
+        }
+
+        .faq-item summary h3 {
+            display: inline;
+            font: inherit;
+            margin: 0;
+        }
+
+        .faq-item a {
+            color: var(--blue);
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .faq-item a:hover {
+            color: var(--blue2);
+        }
     </style>
     <link rel="stylesheet" href="../includes/about-contact.css">
+    <script id="faq-schema" type="application/ld+json"></script>
 </head>
 
 <body>
@@ -808,6 +879,45 @@
             </div>
             <div class="chips" id="langChips"></div>
         </section>
+        <section class="wrap section" id="faq" aria-labelledby="faq-heading">
+            <div class="headrow">
+                <h2 id="faq-heading" data-t="faqTitle">Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-grid">
+                <details class="faq-item">
+                    <summary data-t="faqQ1"><h3>How does the ND filter exposure calculator work?</h3></summary>
+                    <p data-t="faqA1">ND Slow Shutter calculates the adjusted shutter speed needed when using a Neutral Density (ND) filter. You enter your camera's measured exposure (without the ND filter) and select the filter strength in stops. The app applies the formula: adjusted exposure = original exposure × 2^stops, giving you the correct long exposure time instantly.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ2"><h3>What are ND filter stops and how do they affect exposure time?</h3></summary>
+                    <p data-t="faqA2">ND filter stops measure how much light the filter blocks. Each stop halves the light reaching the sensor, which doubles the shutter speed needed for the same exposure. For example, with a 1-second base exposure, a 6-stop ND filter extends it to 64 seconds, while a 10-stop filter pushes it to roughly 17 minutes. ND Slow Shutter supports ND strengths from ND1 to ND20, so you can calculate the correct shutter speed for any filter strength.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ3"><h3>Why do I need an ND filter for long exposure photography in daylight?</h3></summary>
+                    <p data-t="faqA3">In bright conditions, even the smallest aperture and low ISO may not allow a slow enough shutter speed to blur water or clouds. ND filters reduce incoming light without changing color, letting you use longer shutter speeds in daylight for silky water, glass-like lakes, and streaking clouds.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ4"><h3>What is the typical workflow for using ND Slow Shutter?</h3></summary>
+                    <p data-t="faqA4">Compose your shot on a tripod without the filter, determine the correct exposure, switch to Manual mode and lock those settings, focus then switch to manual focus, attach the ND filter, use the app to calculate the adjusted shutter speed, and capture using a timer or remote to avoid camera shake.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ5"><h3>Does ND Slow Shutter work offline?</h3></summary>
+                    <p data-t="faqA5">Yes. The exposure calculation runs entirely on your device and does not require an internet connection. You can use it anywhere, even without cellular or Wi-Fi coverage.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ6"><h3>Does ND Slow Shutter support Apple Watch?</h3></summary>
+                    <p data-t="faqA6">Yes. Premium users can control exposure calculations and the countdown timer directly from their wrist using the companion Apple Watch app.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ7"><h3>Is ND Slow Shutter free?</h3></summary>
+                    <p data-t="faqA7">Yes, ND Slow Shutter is free to download and use. A Premium version with additional features is available as a one-time purchase, with no subscription required. For current pricing, please check the <a href="https://apps.apple.com/us/app/nd-slow-shutter/id6747008686" target="_blank" rel="noopener">App Store</a>.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ8"><h3>What do I get with Premium?</h3></summary>
+                    <p data-t="faqA8">Premium is a one-time payment (no subscription) that unlocks: all ND filters from ND1 to ND20, exposure increment steps of 1/2 and 1/3 stops, the countdown timer with audio alerts and vibration, Apple Watch app support, and removal of all ads.</p>
+                </details>
+            </div>
+        </section>
         <section class="wrap section">
             <div class="cta-band">
                 <h2 data-t="ctaTitle">Ready to master long exposures?</h2>
@@ -881,7 +991,7 @@
                 uc3t: "Simple &amp; Intuitive", uc3d: "Clean interface for photographers of all levels",
                 uc4t: "Apple Watch Support", uc4d: "Control exposures and timer directly from your wrist",
                 langTitle: "Speaks your language", langIntro: "ND Slow Shutter is available in these languages:", langNote: "This list refers to the app. This website is available in English and Italian.",
-                ctaTitle: "Ready to master long exposures?", ctaText: "Download ND Slow Shutter for iPhone."
+                ctaTitle: "Ready to master long exposures?", ctaText: "Download ND Slow Shutter for iPhone.", faqTitle: "Frequently Asked Questions", faqQ1: "How does the ND filter exposure calculator work?", faqA1: "ND Slow Shutter calculates the adjusted shutter speed needed when using a Neutral Density (ND) filter. You enter your camera's measured exposure (without the ND filter) and select the filter strength in stops. The app applies the formula: adjusted exposure = original exposure × 2^stops, giving you the correct long exposure time instantly.", faqQ2: "What are ND filter stops and how do they affect exposure time?", faqA2: "ND filter stops measure how much light the filter blocks. Each stop halves the light reaching the sensor, which doubles the shutter speed needed for the same exposure. For example, with a 1-second base exposure, a 6-stop ND filter extends it to 64 seconds, while a 10-stop filter pushes it to roughly 17 minutes. ND Slow Shutter supports ND strengths from ND1 to ND20, so you can calculate the correct shutter speed for any filter strength.", faqQ3: "Why do I need an ND filter for long exposure photography in daylight?", faqA3: "In bright conditions, even the smallest aperture and low ISO may not allow a slow enough shutter speed to blur water or clouds. ND filters reduce incoming light without changing color, letting you use longer shutter speeds in daylight for silky water, glass-like lakes, and streaking clouds.", faqQ4: "What is the typical workflow for using ND Slow Shutter?", faqA4: "Compose your shot on a tripod without the filter, determine the correct exposure, switch to Manual mode and lock those settings, focus then switch to manual focus, attach the ND filter, use the app to calculate the adjusted shutter speed, and capture using a timer or remote to avoid camera shake.", faqQ5: "Does ND Slow Shutter work offline?", faqA5: "Yes. The exposure calculation runs entirely on your device and does not require an internet connection. You can use it anywhere, even without cellular or Wi-Fi coverage.", faqQ6: "Does ND Slow Shutter support Apple Watch?", faqA6: "Yes. Premium users can control exposure calculations and the countdown timer directly from their wrist using the companion Apple Watch app.", faqQ7: "Is ND Slow Shutter free?", faqA7: "Yes, ND Slow Shutter is free to download and use. A Premium version with additional features is available as a one-time purchase, with no subscription required. For current pricing, please check the <a href=\"https://apps.apple.com/us/app/nd-slow-shutter/id6747008686\" target=\"_blank\" rel=\"noopener\">App Store</a>.", faqQ8: "What do I get with Premium?", faqA8: "Premium is a one-time payment (no subscription) that unlocks: all ND filters from ND1 to ND20, exposure increment steps of 1/2 and 1/3 stops, the countdown timer with audio alerts and vibration, Apple Watch app support, and removal of all ads."
             },
             it: { navApps: "App", navAbout: "Approccio", navContact: "Contatti",
                 ndssKicker: "FILTRI ND SENZA COMPLICAZIONI", ndssTitle: "ND Slow Shutter", ndssCategory: "iPhone · Fotografia",
@@ -898,7 +1008,7 @@
                 uc3t: "Semplice e Intuitivo", uc3d: "Interfaccia pulita per fotografi di ogni livello",
                 uc4t: "Supporto Apple Watch", uc4d: "Controlla esposizioni e timer direttamente dal polso",
                 langTitle: "Parla la tua lingua", langIntro: "ND Slow Shutter è disponibile in queste lingue:", langNote: "Questo elenco si riferisce all'app. Questo sito è disponibile in inglese e italiano.",
-                ctaTitle: "Pronto per le lunghe esposizioni?", ctaText: "Scarica ND Slow Shutter per iPhone."
+                ctaTitle: "Pronto per le lunghe esposizioni?", ctaText: "Scarica ND Slow Shutter per iPhone.", faqTitle: "Domande frequenti", faqQ1: "Come funziona il calcolatore?", faqA1: "ND Slow Shutter calcola il tempo di posa corretto da utilizzare quando si impiega un filtro a densità neutra (ND). È sufficiente inserire l'esposizione misurata dalla fotocamera (senza filtro ND) e selezionare l'intensità del filtro espressa in \"stop\". L'app applica la formula: esposizione corretta = esposizione originale × 2^stop, fornendo istantaneamente il tempo di posa adeguato.", faqQ2: "Cosa sono gli \"stop\" dei filtri ND e in che modo influiscono sul tempo di esposizione?", faqA2: "Gli \"stop\" di un filtro ND indicano la quantità di luce bloccata dal filtro stesso. Ogni stop dimezza la luce che raggiunge il sensore, il che raddoppia il tempo di posa (velocità dell'otturatore) necessario per ottenere la stessa esposizione. Ad esempio, partendo da un tempo di esposizione base di 1 secondo, un filtro ND da 6 stop lo estende a 64 secondi, mentre un filtro da 10 stop lo porta a circa 17 minuti. ND Slow Shutter supporta filtri ND con intensità da ND1 a ND20, consentendoti di calcolare il tempo di posa corretto per qualsiasi tipo di filtro.", faqQ3: "Perché è necessario un filtro ND per la fotografia a lunga esposizione durante il giorno?", faqA3: "In condizioni di forte luminosità, anche utilizzando un'apertura del diaframma molto ridotta e un valore ISO basso, potrebbe non essere possibile ottenere un tempo di posa sufficientemente lungo per creare l'effetto mosso su acqua o nuvole. I filtri ND riducono la luce in ingresso senza alterare i colori, consentendo di utilizzare tempi di posa più lunghi anche in pieno giorno; ciò permette di ottenere un effetto setoso sull'acqua, superfici lacustri simili a specchi e scie di nuvole in movimento.", faqQ4: "Qual è la procedura tipica per utilizzare ND Slow Shutter?", faqA4: "Componi l'inquadratura su un treppiede senza applicare il filtro e determina l'esposizione corretta; passa alla modalità manuale e blocca le impostazioni; metti a fuoco e imposta la messa a fuoco manuale; monta il filtro ND; utilizza l'app per calcolare il tempo di posa corretto; infine, scatta la foto servendoti di un timer o di un comando remoto per evitare vibrazioni della fotocamera.", faqQ5: "ND Slow Shutter funziona offline?", faqA5: "Sì. Il calcolo dell'esposizione avviene interamente sul tuo dispositivo e non richiede una connessione a Internet. Puoi utilizzarlo ovunque, anche in assenza di copertura cellulare o Wi-Fi.", faqQ6: "ND Slow Shutter supporta Apple Watch?", faqA6: "Sì. Gli utenti che hanno sottoscritto la versione premium possono gestire i calcoli dell'esposizione e il timer per il conto alla rovescia direttamente dal proprio polso, utilizzando l'app dedicata per Apple Watch.", faqQ7: "ND Slow Shutter è gratuito?", faqA7: "Sì, ND Slow Shutter è gratuito sia nel download che nell'utilizzo. È disponibile una versione Premium con funzionalità aggiuntive, acquistabile con un pagamento una tantum; non è richiesto alcun abbonamento. Per conoscere il prezzo attuale, consulta l'<a href=\"https://apps.apple.com/us/app/nd-slow-shutter/id6747008686\" target=\"_blank\" rel=\"noopener\">App Store</a>.", faqQ8: "Cosa include la versione Premium?", faqA8: "La versione Premium prevede un pagamento una tantum (senza abbonamento) e sblocca: tutti i filtri ND (da ND1 a ND20), incrementi di esposizione con step da 1/2 e 1/3 di stop, un timer per il conto alla rovescia con avvisi sonori e vibrazione, il supporto per l'app su Apple Watch e la rimozione di tutte le inserzioni pubblicitarie."
             }
         };
         for (const lang of ["en", "it"]) { try { Object.assign(T[lang], T_ABOUT_CONTACT[lang]); } catch(e) {} }
@@ -923,6 +1033,7 @@
             img.alt = fill(t[img.dataset.alt] || '') + cap;
           });
           renderFacts();
+          updateFaqSchema(x);
           document.querySelectorAll('a[href]').forEach(a => {
             const h = a.getAttribute('href');
             if (!h || h.startsWith('http') || h.startsWith('mailto:') || h.startsWith('#')) return;
@@ -951,6 +1062,58 @@
           }
         }
         setLang(lang);
+
+        function updateFaqSchema(currentLang) {
+            const stripHtml = (s) => String(s ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+            const schema = {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ1,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA1) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ2,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA2) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ3,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA3) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ4,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA4) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ5,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA5) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ6,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA6) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ7,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA7) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ8,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA8) }
+                    }
+                ]
+            };
+            const el = document.getElementById('faq-schema');
+            if (el) el.textContent = JSON.stringify(schema, null, 2);
+        }
 
         const shots = [
             { img: "../assets/ND_slow_shutter/NDSS_screenshot_1.webp", cap: "ndssCaption1" },

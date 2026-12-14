@@ -525,6 +525,10 @@
             .usecases {
                 grid-template-columns: repeat(2, 1fr)
             }
+
+            .faq-item summary {
+                font-size: 1.08rem
+            }
         }
 
         @media(max-width:580px) {
@@ -700,8 +704,75 @@
                 padding: 20px 0
             }
         }
+
+        .faq-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .faq-item summary {
+            position: relative;
+            padding: 22px 54px 22px 24px;
+            font-weight: 700;
+            font-size: 1.18rem;
+            letter-spacing: -.02em;
+            line-height: 1.35;
+            cursor: pointer;
+            list-style: none;
+            background: var(--paper);
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item summary::after {
+            content: "+";
+            position: absolute;
+            right: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--blue);
+            line-height: 1;
+        }
+
+        .faq-item[open] summary::after {
+            content: "\2212";
+        }
+
+        .faq-item p {
+            padding: 0 22px 20px;
+            margin: 0;
+            color: var(--sub);
+            line-height: 1.6;
+        }
+
+        .faq-item summary h3 {
+            display: inline;
+            font: inherit;
+            margin: 0;
+        }
+
+        .faq-item a {
+            color: var(--blue);
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .faq-item a:hover {
+            color: var(--blue2);
+        }
     </style>
     <link rel="stylesheet" href="../includes/about-contact.css">
+    <script id="faq-schema" type="application/ld+json"></script>
 </head>
 
 <body>
@@ -822,6 +893,49 @@
             </div>
             <div class="chips" id="langChips"></div>
         </section>
+        <section class="wrap section" id="faq" aria-labelledby="faq-heading">
+            <div class="headrow">
+                <h2 id="faq-heading" data-t="faqTitle">Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-grid">
+                <details class="faq-item">
+                    <summary data-t="faqQ1"><h3>What is VDOT and how does Personal Best Running use it?</h3></summary>
+                    <p data-t="faqA1">VDOT is an index of aerobic capacity derived from a recent race performance, not from a lab test. The app calculates your VDOT from the distance and time you enter (using the Daniels & Gilbert formula), then uses it to set every training pace in your plan — Easy, Marathon pace, Tempo/Threshold, Interval, and Repetition. A higher VDOT means better current fitness; the system is sex-neutral, so men and women with the same VDOT train at the same paces.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ2"><h3>Which race distances does the app support?</h3></summary>
+                    <p data-t="faqA2">You can generate plans for 10 km, Half Marathon, and Marathon. A 5 km time can be entered as a reference performance to calculate your current VDOT, but 5 km is not available as a target race distance because the plan structure is optimized for longer endurance events.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ3"><h3>Are training paces based on my current fitness or my goal time?</h3></summary>
+                    <p data-t="faqA3">They are based on your current VDOT (current fitness), not on your goal time. Following Daniels' principle ("train at the level you are, not at the level you hope to be"), the app prescribes paces that match your shape today. When you update your recent performance in the Goal tab and regenerate the plan, the paces are recalculated from the new VDOT — this is not automatic, you enter the updated time yourself. Your goal time only determines the target race pace shown on race day and the feasibility assessment of your goal.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ4"><h3>What training phases does a plan include?</h3></summary>
+                    <p data-t="faqA4">Every plan follows a periodized structure: Base (aerobic volume, mostly Easy running), Build (introduction of Repetition and Tempo work), Peak (maximum quality with Tempo, Interval, and race-pace sessions), Taper (volume reduced 40–60% while intensity is maintained), and Race week. The exact week distribution depends on the target distance and how far away the race is, with a maximum of 12–24 weeks depending on distance.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ5"><h3>Do I need an account, and is my data private?</h3></summary>
+                    <p data-t="faqA5">No account is required and no personal data (name, email, location) is collected. Everything — preferences, performances, generated plans — stays on your iPhone using iOS secure storage. No GPS, contacts, photos, advertising identifiers, or usage analytics are collected, and nothing is sent to any server. Data is deleted when you uninstall the app. An internet connection is only needed to download the app from the App Store and to complete an optional Premium purchase; the training features work offline once installed.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ6"><h3>How many days per week can I train?</h3></summary>
+                    <p data-t="faqA6">You can choose from 3 to 6 training days per week. The app distributes the workouts across the week to avoid back-to-back intense sessions, always scheduling the long run on Sunday. Rest days are built in and are part of the training stimulus (supercompensation).</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ7"><h3>What does the Athlete Profile show?</h3></summary>
+                    <p data-t="faqA7">The Athlete Profile summarizes your current athletic status. It shows your current VDOT score, your runner level (from beginner to elite) based on VDOT and biological sex using RunRepeat 2023 percentile data and WMA age-grading tables, multi-distance race-time predictions from your current VDOT independent of your target distance, and your progression toward the next level with an estimate of how many VDOT points you need to reach it.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ8"><h3>Is Personal Best Running free?</h3></summary>
+                    <p data-t="faqA8">The app is free to download and use. Core features — generating VDOT-based training plans, viewing personalized paces, and accessing the training methodology reference — are available at no cost. You can upgrade to Premium with a single one-time payment — there are no subscriptions. For current pricing, please check the <a href="https://apps.apple.com/us/app/personal-best-running/id6766059109" target="_blank" rel="noopener">App Store</a>.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-t="faqQ9"><h3>What do I get with Premium?</h3></summary>
+                    <p data-t="faqA9">Premium is a single one-time purchase (no subscription) that unlocks: Export to CSV, Export to Calendar, Export to PDF, and Athlete Profile.</p>
+                </details>
+            </div>
+        </section>
         <section class="wrap section">
             <div class="cta-band">
                 <h2 data-t="ctaTitle">Ready to run your best?</h2>
@@ -889,7 +1003,7 @@
             uc3t: "VDOT Fitness Tracking", uc3d: "Current fitness level and race time predictions",
             uc4t: "Export PDF &amp; CSV", uc4d: "Export your training plan as PDF or CSV",
             langTitle: "Speaks your language", langIntro: "Personal Best Running is available in these languages:", langNote: "This list refers to the app. This website is available in English and Italian.",
-            ctaTitle: "Ready to run your best?", ctaText: "Download Personal Best Running for iPhone and Apple Watch."
+            ctaTitle: "Ready to run your best?", ctaText: "Download Personal Best Running for iPhone and Apple Watch.", faqTitle: "Frequently Asked Questions", faqQ1: "What is VDOT and how does Personal Best Running use it?", faqA1: "VDOT is an index of aerobic capacity derived from a recent race performance, not from a lab test. The app calculates your VDOT from the distance and time you enter (using the Daniels & Gilbert formula), then uses it to set every training pace in your plan — Easy, Marathon pace, Tempo/Threshold, Interval, and Repetition. A higher VDOT means better current fitness; the system is sex-neutral, so men and women with the same VDOT train at the same paces.", faqQ2: "Which race distances does the app support?", faqA2: "You can generate plans for 10 km, Half Marathon, and Marathon. A 5 km time can be entered as a reference performance to calculate your current VDOT, but 5 km is not available as a target race distance because the plan structure is optimized for longer endurance events.", faqQ3: "Are training paces based on my current fitness or my goal time?", faqA3: "They are based on your current VDOT (current fitness), not on your goal time. Following Daniels' principle (\"train at the level you are, not at the level you hope to be\"), the app prescribes paces that match your shape today. When you update your recent performance in the Goal tab and regenerate the plan, the paces are recalculated from the new VDOT — this is not automatic, you enter the updated time yourself. Your goal time only determines the target race pace shown on race day and the feasibility assessment of your goal.", faqQ4: "What training phases does a plan include?", faqA4: "Every plan follows a periodized structure: Base (aerobic volume, mostly Easy running), Build (introduction of Repetition and Tempo work), Peak (maximum quality with Tempo, Interval, and race-pace sessions), Taper (volume reduced 40–60% while intensity is maintained), and Race week. The exact week distribution depends on the target distance and how far away the race is, with a maximum of 12–24 weeks depending on distance.", faqQ5: "Do I need an account, and is my data private?", faqA5: "No account is required and no personal data (name, email, location) is collected. Everything — preferences, performances, generated plans — stays on your iPhone using iOS secure storage. No GPS, contacts, photos, advertising identifiers, or usage analytics are collected, and nothing is sent to any server. Data is deleted when you uninstall the app. An internet connection is only needed to download the app from the App Store and to complete an optional Premium purchase; the training features work offline once installed.", faqQ6: "How many days per week can I train?", faqA6: "You can choose from 3 to 6 training days per week. The app distributes the workouts across the week to avoid back-to-back intense sessions, always scheduling the long run on Sunday. Rest days are built in and are part of the training stimulus (supercompensation).", faqQ7: "What does the Athlete Profile show?", faqA7: "The Athlete Profile summarizes your current athletic status. It shows your current VDOT score, your runner level (from beginner to elite) based on VDOT and biological sex using RunRepeat 2023 percentile data and WMA age-grading tables, multi-distance race-time predictions from your current VDOT independent of your target distance, and your progression toward the next level with an estimate of how many VDOT points you need to reach it.", faqQ8: "Is Personal Best Running free?", faqA8: "The app is free to download and use. Core features — generating VDOT-based training plans, viewing personalized paces, and accessing the training methodology reference — are available at no cost. You can upgrade to Premium with a single one-time payment — there are no subscriptions. For current pricing, please check the <a href=\"https://apps.apple.com/us/app/personal-best-running/id6766059109\" target=\"_blank\" rel=\"noopener\">App Store</a>.", faqQ9: "What do I get with Premium?", faqA9: "Premium is a single one-time purchase (no subscription) that unlocks: Export to CSV, Export to Calendar, Export to PDF, and Athlete Profile."
         },
             it: { navApps: "App", navAbout: "Approccio", navContact: "Contatti",                             pbrKicker: "PERSONAL BEST RUNNING", pbrTitle: "Personal Best Running", pbrCategory: "iPhone · Apple Watch", pbrDesc1: "Personal Best Running crea piani di allenamento personalizzati partendo da pochi parametri: obiettivo, livello attuale e tempo disponibile.", pbrDesc2: "Inserisci distanza e data della gara target, ottieni un piano a fasi con progressione settimanale, istruzioni dettagliate per ogni allenamento, tracciamento VDOT e sincronizzazione automatica con il calendario.", pbrDesc3: "Che ti stia preparando per una 10K, mezza maratona o maratona, allenati meglio con piani basati sulla scienza che si adattano a te.", pbrScreenshots: "Vedi Personal Best Running in azione", 
             pbrCaption1: "Configurazione semplice: inserisci pochi parametri per calcolare il piano", pbrCaption2: "Piano di allenamento diviso per fasi e settimane", pbrCaption3: "Istruzioni dettagliate per ogni allenamento", pbrCaption4: "Sincronizzazione con il calendario del dispositivo", pbrCaption5: "Esporta il piano in PDF", pbrCaption6: "Passi target per ogni tipo di uscita", pbrCaption7: "Livello VDOT e proiezioni di tempo di gara", pbrCaption8: "Spiegazioni tecniche dettagliate sul metodo",
@@ -901,7 +1015,7 @@
             uc3t: "Tracciamento VDOT", uc3d: "Livello di forma attuale e previsioni di tempo di gara",
             uc4t: "Esporta PDF e CSV", uc4d: "Esporta il tuo piano di allenamento in PDF o CSV",
             langTitle: "Parla la tua lingua", langIntro: "Personal Best Running è disponibile in queste lingue:", langNote: "Questo elenco si riferisce all'app. Questo sito è disponibile in inglese e italiano.",
-            ctaTitle: "Pronto a correre al tuo meglio?", ctaText: "Scarica Personal Best Running per iPhone e Apple Watch."
+            ctaTitle: "Pronto a correre al tuo meglio?", ctaText: "Scarica Personal Best Running per iPhone e Apple Watch.", faqTitle: "Domande frequenti", faqQ1: "Cos'è il VDOT e come lo utilizza Personal Best Running?", faqA1: "Il VDOT è un indice della capacità aerobica derivato da una prestazione in gara recente, non da un test di laboratorio. L'app calcola il tuo VDOT a partire dalla distanza e dal tempo inseriti (utilizzando la formula di Daniels & Gilbert) e lo impiega per definire ogni ritmo di allenamento nel tuo piano: corsa facile (Easy), ritmo maratona, ritmo soglia (Tempo/Threshold), intervalli (Interval) e ripetute (Repetition). Un VDOT più elevato indica una migliore forma fisica attuale; il sistema è indipendente dal genere, pertanto uomini e donne con lo stesso VDOT si allenano agli stessi ritmi.", faqQ2: "Quali distanze di gara supporta l'app?", faqA2: "È possibile generare piani per 10 km, mezza maratona e maratona. Il tempo sui 5 km può essere inserito come prestazione di riferimento per calcolare il tuo VDOT attuale, tuttavia i 5 km non sono disponibili come distanza obiettivo, poiché la struttura del piano è ottimizzata per eventi di resistenza più lunghi.", faqQ3: "I ritmi di allenamento si basano sulla mia forma fisica attuale o sul tempo che desidero raggiungere?", faqA3: "Si basano sul tuo VDOT attuale (la tua forma fisica del momento), non sul tempo obiettivo. Seguendo il principio di Daniels (\"allenati al livello in cui ti trovi, non a quello in cui speri di arrivare\"), l'app prescrive ritmi coerenti con la tua condizione odierna. Quando aggiorni la tua prestazione recente nella scheda \"Obiettivo\" (Goal) e rigeneri il piano, i ritmi vengono ricalcolati in base al nuovo VDOT; questo processo non è automatico: sei tu a dover inserire il tempo aggiornato. Il tempo obiettivo serve esclusivamente a determinare il ritmo gara previsto per il giorno dell'evento e a valutare la fattibilità del tuo obiettivo.", faqQ4: "Quali fasi di allenamento include un piano?", faqA4: "Ogni piano segue una struttura periodizzata: Base (volume aerobico, principalmente corsa a ritmo facile), Costruzione (introduzione di ripetute e lavori a ritmo sostenuto/tempo run), Picco (massima qualità con lavori a ritmo sostenuto, intervalli e ritmi gara), Scarico (riduzione del volume del 40–60% mantenendo l'intensità) e Settimana di gara. La distribuzione precisa delle settimane dipende dalla distanza obiettivo e dal tempo che manca alla gara, per una durata complessiva compresa tra 12 e 24 settimane, a seconda della distanza.", faqQ5: "È necessario un account? I miei dati sono privati?", faqA5: "Non è richiesto alcun account e non vengono raccolti dati personali (nome, e-mail, posizione). Tutto — preferenze, prestazioni, piani generati — rimane sul tuo iPhone, utilizzando il sistema di archiviazione sicuro di iOS. Non vengono raccolti dati GPS, contatti, foto, identificatori pubblicitari o analisi sull'utilizzo; inoltre, nessun dato viene inviato a server esterni. I dati vengono eliminati quando si disinstalla l'app. La connessione a Internet è necessaria solo per scaricare l'app dall'App Store ed eventualmente per effettuare l'acquisto della versione Premium; una volta installata, le funzionalità di allenamento funzionano offline.", faqQ6: "Quanti giorni a settimana posso allenarmi?", faqA6: "Puoi scegliere da 3 a 6 giorni di allenamento a settimana. L'app distribuisce le sessioni durante la settimana evitando che quelle ad alta intensità si susseguano consecutivamente, programmando sempre la corsa lunga la domenica. I giorni di riposo sono parte integrante del programma e contribuiscono allo stimolo allenante (supercompensazione).", faqQ7: "Cosa mostra il Profilo Atleta?", faqA7: "Il Profilo Atleta riassume il tuo stato atletico attuale. Mostra il tuo punteggio VDOT corrente, il tuo livello di runner (dal principiante all'élite) basato su VDOT e sesso biologico utilizzando i dati percentile di RunRepeat 2023 e le tabelle age-grading WMA, le previsioni di tempo di gara sulle distanze standard basate sul VDOT attuale indipendentemente dalla distanza obiettivo, e la tua progressione verso il livello successivo con l'indicazione dei punti VDOT mancanti.", faqQ8: "Personal Best Running è gratuita?", faqA8: "L'app è gratuita da scaricare e utilizzare. Le funzionalità principali — generazione di piani di allenamento basati sul VDOT, visualizzazione dei ritmi personalizzati e accesso alla metodologia di allenamento — sono disponibili senza alcun costo. È possibile passare alla versione Premium con un pagamento unico (non sono previsti abbonamenti). Per conoscere il prezzo attuale, consulta l'<a href=\"https://apps.apple.com/us/app/personal-best-running/id6766059109\" target=\"_blank\" rel=\"noopener\">App Store</a>.", faqQ9: "Cosa include la versione Premium?", faqA9: "La versione Premium consiste in un acquisto unico (senza abbonamento) che sblocca le seguenti funzionalità: esportazione in formato CSV, esportazione nel calendario, esportazione in PDF e accesso al Profilo Atleta."
         }
         };
         for (const lang of ["en", "it"]) { try { Object.assign(T[lang], T_ABOUT_CONTACT[lang]); } catch(e) {} }
@@ -926,6 +1040,7 @@
             img.alt = fill(t[img.dataset.alt] || '') + cap;
           });
           renderFacts();
+          updateFaqSchema(x);
           document.querySelectorAll('a[href]').forEach(a => {
             const h = a.getAttribute('href');
             if (!h || h.startsWith('http') || h.startsWith('mailto:') || h.startsWith('#')) return;
@@ -953,6 +1068,64 @@
             });
           }
         }
+
+        function updateFaqSchema(currentLang) {
+            const stripHtml = (s) => String(s ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+            const schema = {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ1,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA1) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ2,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA2) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ3,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA3) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ4,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA4) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ5,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA5) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ6,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA6) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ7,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA7) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ8,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA8) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T[currentLang].faqQ9,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA9) }
+                    }
+                ]
+            };
+            const el = document.getElementById('faq-schema');
+            if (el) el.textContent = JSON.stringify(schema, null, 2);
+        }
+
         setLang(lang);
 
         const shots = [

@@ -495,6 +495,9 @@
             .usecases {
                 grid-template-columns: repeat(2, 1fr)
             }
+            .faq-item summary {
+                font-size: 1.08rem
+            }
         }
 
         @media(max-width:580px) {
@@ -657,8 +660,75 @@
                 padding: 20px 0
             }
         }
+
+        .faq-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .faq-item summary {
+            position: relative;
+            padding: 22px 54px 22px 24px;
+            font-weight: 700;
+            font-size: 1.18rem;
+            letter-spacing: -.02em;
+            line-height: 1.35;
+            cursor: pointer;
+            list-style: none;
+            background: var(--paper);
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item summary::after {
+            content: "+";
+            position: absolute;
+            right: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--blue);
+            line-height: 1;
+        }
+
+        .faq-item[open] summary::after {
+            content: "\2212";
+        }
+
+        .faq-item p {
+            padding: 0 22px 20px;
+            margin: 0;
+            color: var(--sub);
+            line-height: 1.6;
+        }
+
+        .faq-item summary h3 {
+            display: inline;
+            font: inherit;
+            margin: 0;
+        }
+
+        .faq-item a {
+            color: var(--blue);
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .faq-item a:hover {
+            color: var(--blue2);
+        }
     </style>
     <link rel="stylesheet" href="../includes/about-contact.css">
+    <script id="faq-schema" type="application/ld+json"></script>
 </head>
 
 <body>
@@ -757,6 +827,49 @@
                 <div class="usecase"><div class="usecase-head"><img src="../assets/Health_ToGo/CSV.webp" alt="CSV Export" class="ico"><h3 data-t="uc4t">CSV Export</h3></div><p data-t="uc4d">Export your data (Premium feature).</p></div>
             </div>
         </section>
+        <section class="wrap section" id="faq" aria-labelledby="faq-heading">
+            <div class="headrow">
+                <h2 id="faq-heading" data-t="faqTitle">Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-grid">
+                <details class="faq-item">
+                    <summary><h3 data-t="faqQ1">Why use Health ToGo alongside Apple Health?</h3></summary>
+                    <p data-t="faqA1">Apple Health is excellent at collecting and storing your health data, but it only lets you export everything at once in a single monolithic file, with no way to choose a specific metric or time period. Health ToGo fills that gap by giving you a dedicated, easy-to-use view of your Apple Health data, letting you pick individual metrics and custom date ranges, with CSV export for selected data — all while keeping your information private and on your device.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3 data-t="faqQ2">What health data can I view with Health ToGo?</h3></summary>
+                    <p data-t="faqA2">Health ToGo reads your Apple Health (HealthKit) data and lets you view, analyze, and export dozens of health and fitness metrics, including steps, distance, active and resting energy, exercise minutes, flights climbed, stand minutes, heart rate, heart rate variability, VO2 max, blood pressure, blood oxygen, respiratory rate, weight, BMI, body fat, walking speed, walking asymmetry, and stair ascent/descent speed. All data is queried directly from the Health app on your iPhone.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3 data-t="faqQ3">How do I authorize Health ToGo to access my Apple Health data?</h3></summary>
+                    <p data-t="faqA3">On first use, the app asks you to authorize the health categories you want to view. Authorization is handled by iOS through the HealthKit permission prompt, and you can change or revoke access at any time in iOS Settings &gt; Health &gt; Data Access &amp; Devices. If you revoke an authorization, the app shows "No data available" for that metric until you re-authorize it in Settings.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3 data-t="faqQ4">Can I export my health data to a spreadsheet?</h3></summary>
+                    <p data-t="faqA4">Yes. Health ToGo can export your health data in CSV format, which you can share, save, or import into Excel, Numbers, Google Sheets, or any other spreadsheet application for further analysis. CSV export is a Premium feature.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3 data-t="faqQ5">How far back can I view my health data?</h3></summary>
+                    <p data-t="faqA5">By default, Health ToGo shows data for the last 30 days. You can select a custom date range, but ranges bigger than three months and the "fetch all historical data" option are Premium features.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3 data-t="faqQ6">Is my health data private? Does it leave my device?</h3></summary>
+                    <p data-t="faqA6">Health ToGo is designed with privacy in mind. It does not collect personal identification information, location data, contacts, usage analytics, or device identifiers for tracking. Health data and app settings are stored only on your device using iOS secure local storage and are never transmitted to the developer's servers. Data is removed when you uninstall the app. Note: once you export a CSV file, you are responsible for how that file is stored and shared.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3 data-t="faqQ7">Do I need an internet connection to use Health ToGo?</h3></summary>
+                    <p data-t="faqA7">No. Health ToGo reads data from Apple Health locally on your device, so you can view your health metrics without an internet connection. An internet connection is only needed to purchase or restore Premium through the App Store and to load advertisements in the free version.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3 data-t="faqQ8">Is Health ToGo free?</h3></summary>
+                    <p data-t="faqA8">Yes. Health ToGo is free to download and use. You can view your Apple Health data and use the core features at no cost. To remove usage limits you can upgrade to Premium with a single one-time payment — there are no subscriptions. For current pricing, please check the <a href="https://apps.apple.com/us/app/health-togo/id6748758235" target="_blank" rel="noopener">App Store</a>.</p>
+                </details>
+                <details class="faq-item">
+                    <summary><h3 data-t="faqQ9">What do I get with Premium?</h3></summary>
+                    <p data-t="faqA9">Premium is a one-time purchase with no subscription. It unlocks CSV export of your complete health data, fetch all historical data without limitations, date ranges bigger than three months, metric/Imperial conversion (miles and pounds), and removes ads for an ad-free experience.</p>
+                </details>
+            </div>
+        </section>
         <section class="wrap section">
             <div class="cta-band">
                 <h2 data-t="ctaTitle">Ready to take control of your health data?</h2>
@@ -839,7 +952,26 @@
                 uc4t: "CSV Export",
                 uc4d: "Export your data (Premium feature).",
                 ctaTitle: "Ready to take control of your health data?",
-                ctaText: "Download Health ToGo for iPhone."
+                ctaText: "Download Health ToGo for iPhone.",
+                faqTitle: "Frequently Asked Questions",
+                faqQ1: "Why use Health ToGo alongside Apple Health?",
+                faqA1: "Apple Health is excellent at collecting and storing your health data, but it only lets you export everything at once in a single monolithic file, with no way to choose a specific metric or time period. Health ToGo fills that gap by giving you a dedicated, easy-to-use view of your Apple Health data, letting you pick individual metrics and custom date ranges, with CSV export for selected data — all while keeping your information private and on your device.",
+                faqQ2: "What health data can I view with Health ToGo?",
+                faqA2: "Health ToGo reads your Apple Health (HealthKit) data and lets you view, analyze, and export dozens of health and fitness metrics, including steps, distance, active and resting energy, exercise minutes, flights climbed, stand minutes, heart rate, heart rate variability, VO2 max, blood pressure, blood oxygen, respiratory rate, weight, BMI, body fat, walking speed, walking asymmetry, and stair ascent/descent speed. All data is queried directly from the Health app on your iPhone.",
+                faqQ3: "How do I authorize Health ToGo to access my Apple Health data?",
+                faqA3: "On first use, the app asks you to authorize the health categories you want to view. Authorization is handled by iOS through the HealthKit permission prompt, and you can change or revoke access at any time in iOS Settings &gt; Health &gt; Data Access &amp; Devices. If you revoke an authorization, the app shows \"No data available\" for that metric until you re-authorize it in Settings.",
+                faqQ4: "Can I export my health data to a spreadsheet?",
+                faqA4: "Yes. Health ToGo can export your health data in CSV format, which you can share, save, or import into Excel, Numbers, Google Sheets, or any other spreadsheet application for further analysis. CSV export is a Premium feature.",
+                faqQ5: "How far back can I view my health data?",
+                faqA5: "By default, Health ToGo shows data for the last 30 days. You can select a custom date range, but ranges bigger than three months and the \"fetch all historical data\" option are Premium features.",
+                faqQ6: "Is my health data private? Does it leave my device?",
+                faqA6: "Health ToGo is designed with privacy in mind. It does not collect personal identification information, location data, contacts, usage analytics, or device identifiers for tracking. Health data and app settings are stored only on your device using iOS secure local storage and are never transmitted to the developer's servers. Data is removed when you uninstall the app. Note: once you export a CSV file, you are responsible for how that file is stored and shared.",
+                faqQ7: "Do I need an internet connection to use Health ToGo?",
+                faqA7: "No. Health ToGo reads data from Apple Health locally on your device, so you can view your health metrics without an internet connection. An internet connection is only needed to purchase or restore Premium through the App Store and to load advertisements in the free version.",
+                faqQ8: "Is Health ToGo free?",
+                faqA8: "Yes. Health ToGo is free to download and use. You can view your Apple Health data and use the core features at no cost. To remove usage limits you can upgrade to Premium with a single one-time payment — there are no subscriptions. For current pricing, please check the <a href=\"https://apps.apple.com/us/app/health-togo/id6748758235\" target=\"_blank\" rel=\"noopener\">App Store</a>.",
+                faqQ9: "What do I get with Premium?",
+                faqA9: "Premium is a one-time purchase with no subscription. It unlocks CSV export of your complete health data, fetch all historical data without limitations, date ranges bigger than three months, metric/Imperial conversion (miles and pounds), and removes ads for an ad-free experience."
             }
         };
 
@@ -855,9 +987,67 @@
             img.alt = fill(t[img.dataset.alt] || '') + cap;
         });
 
+        function updateFaqSchema() {
+            const stripHtml = (s) => String(s ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+            const schema = {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": T.en.faqQ1,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T.en.faqA1) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T.en.faqQ2,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T.en.faqA2) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T.en.faqQ3,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T.en.faqA3) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T.en.faqQ4,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T.en.faqA4) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T.en.faqQ5,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T.en.faqA5) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T.en.faqQ6,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T.en.faqA6) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T.en.faqQ7,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T.en.faqA7) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T.en.faqQ8,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T.en.faqA8) }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": T.en.faqQ9,
+                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T.en.faqA9) }
+                    }
+                ]
+            };
+            const el = document.getElementById('faq-schema');
+            if (el) el.textContent = JSON.stringify(schema, null, 2);
+        }
+
         function renderFacts() {
         }
         renderFacts();
+        updateFaqSchema();
 
         const shots = [
             { img: "../assets/Health_ToGo/HTG_screenshot_1.webp", cap: "htgCaption1" },
