@@ -25,7 +25,146 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Personal Best Running – VDOT Training Plans for iPhone">
     <meta name="twitter:description" content="Tailored running training plans for iPhone and Apple Watch.">
-    <meta name="twitter:image" content="https://foiasoft.eu/assets/Personal_best_running/PBR_head.webp">
+        <!-- Values below are duplicated from APP_FACTS / T.en in this page's inline script; keep both in sync. -->
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Personal Best Running",
+  "description": "Tailored running training plans for iPhone and Apple Watch. Phase-based plans, VDOT tracking, calendar sync, and detailed workout instructions.",
+  "applicationCategory": "HealthFitnessApplication",
+  "operatingSystem": "iOS 26 or later",
+  "url": "https://foiasoft.eu/apps/personal-best-running.html",
+  "downloadUrl": "https://apps.apple.com/us/app/personal-best-running/id6766059109",
+  "image": "https://foiasoft.eu/assets/Personal_best_running/PBR_icon.webp",
+  "screenshot": [
+    "https://foiasoft.eu/assets/Personal_best_running/PBR_screenshot_1.webp",
+    "https://foiasoft.eu/assets/Personal_best_running/PBR_screenshot_2.webp",
+    "https://foiasoft.eu/assets/Personal_best_running/PBR_screenshot_3.webp",
+    "https://foiasoft.eu/assets/Personal_best_running/PBR_screenshot_4.webp",
+    "https://foiasoft.eu/assets/Personal_best_running/PBR_screenshot_5.webp",
+    "https://foiasoft.eu/assets/Personal_best_running/PBR_screenshot_6.webp",
+    "https://foiasoft.eu/assets/Personal_best_running/PBR_screenshot_7.webp",
+    "https://foiasoft.eu/assets/Personal_best_running/PBR_screenshot_8.webp"
+  ],
+  "inLanguage": [
+    "en",
+    "it",
+    "ja",
+    "de",
+    "fr",
+    "es"
+  ],
+  "author": {
+    "@type": "Organization",
+    "@id": "https://foiasoft.eu/#organization",
+    "name": "FoiaSoft",
+    "url": "https://foiasoft.eu/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}</script>
+    <!-- Values below are duplicated from APP_FACTS / T.en in this page's inline script; keep both in sync. -->
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is VDOT and how does Personal Best Running use it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "VDOT is an index of aerobic capacity derived from a recent race performance, not from a lab test. The app calculates your VDOT from the distance and time you enter (using the Daniels & Gilbert formula), then uses it to set every training pace in your plan — Easy, Marathon pace, Tempo/Threshold, Interval, and Repetition. A higher VDOT means better current fitness; the system is sex-neutral, so men and women with the same VDOT train at the same paces."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which race distances does the app support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can generate plans for 10 km, Half Marathon, and Marathon. A 5 km time can be entered as a reference performance to calculate your current VDOT, but 5 km is not available as a target race distance because the plan structure is optimized for longer endurance events."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are training paces based on my current fitness or my goal time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are based on your current VDOT (current fitness), not on your goal time. Following Daniels' principle (\"train at the level you are, not at the level you hope to be\"), the app prescribes paces that match your shape today. When you update your recent performance in the Goal tab and regenerate the plan, the paces are recalculated from the new VDOT — this is not automatic, you enter the updated time yourself. Your goal time only determines the target race pace shown on race day and the feasibility assessment of your goal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What training phases does a plan include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every plan follows a periodized structure: Base (aerobic volume, mostly Easy running), Build (introduction of Repetition and Tempo work), Peak (maximum quality with Tempo, Interval, and race-pace sessions), Taper (volume reduced 40–60% while intensity is maintained), and Race week. The exact week distribution depends on the target distance and how far away the race is, with a maximum of 12–24 weeks depending on distance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need an account, and is my data private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No account is required and no personal data (name, email, location) is collected. Everything — preferences, performances, generated plans — stays on your iPhone using iOS secure storage. No GPS, contacts, photos, advertising identifiers, or usage analytics are collected, and nothing is sent to any server. Data is deleted when you uninstall the app. An internet connection is only needed to download the app from the App Store and to complete an optional Premium purchase; the training features work offline once installed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many days per week can I train?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can choose from 3 to 6 training days per week. The app distributes the workouts across the week to avoid back-to-back intense sessions, always scheduling the long run on Sunday. Rest days are built in and are part of the training stimulus (supercompensation)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the Athlete Profile show?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Athlete Profile summarizes your current athletic status. It shows your current VDOT score, your runner level (from beginner to elite) based on VDOT and biological sex using RunRepeat 2023 percentile data and WMA age-grading tables, multi-distance race-time predictions from your current VDOT independent of your target distance, and your progression toward the next level with an estimate of how many VDOT points you need to reach it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Personal Best Running free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The app is free to download and use. Core features — generating VDOT-based training plans, viewing personalized paces, and accessing the training methodology reference — are available at no cost. You can upgrade to Premium with a single one-time payment — there are no subscriptions. For current pricing, please check the App Store."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do I get with Premium?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Premium is a single one-time purchase (no subscription) that unlocks: Export to CSV, Export to Calendar, Export to PDF, and Athlete Profile."
+      }
+    }
+  ]
+}</script>
+    <!-- Values below are duplicated from APP_FACTS / T.en in this page's inline script; keep both in sync. -->
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://foiasoft.eu/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Personal Best Running",
+      "item": "https://foiasoft.eu/apps/personal-best-running.html"
+    }
+  ]
+}</script>
+<meta name="twitter:image" content="https://foiasoft.eu/assets/Personal_best_running/PBR_head.webp">
     <style>
         :root {
             --ink: #17243a;
@@ -772,34 +911,33 @@
         }
     </style>
     <link rel="stylesheet" href="../includes/about-contact.css">
-    <script id="faq-schema" type="application/ld+json"></script>
 </head>
 
 <body>
-    <header class="wrap"><a class="logo" href="../index.html">Foia<i>Soft</i></a>
-        <nav><span class="links"><a href="../index.html#apps" data-t="navApps">Apps</a>&nbsp;&nbsp;&nbsp; <a href="../index.html#about" data-t="navAbout">About</a>&nbsp;&nbsp;&nbsp; <a href="../index.html#contact" data-t="navContact">Contact</a></span><button class="lang" id="lang">IT 🇮🇹</button></nav>
+    <header class="wrap"><a class="logo" href="/">Foia<i>Soft</i></a>
+        <nav><span class="links"><a href="/#apps" data-t="navApps">Apps</a>&nbsp;&nbsp;&nbsp; <a href="/#about" data-t="navAbout">About</a>&nbsp;&nbsp;&nbsp; <a href="/#contact" data-t="navContact">Contact</a></span><button class="lang" id="lang">IT 🇮🇹</button></nav>
     </header>
     <main>
         <section class="wrap section hero-banner">
-            <img src="../assets/Personal_best_running/PBR_head.webp" alt="Personal Best Running header" data-alt="altHead">
+            <img src="../assets/Personal_best_running/PBR_head.webp" alt="Personal Best Running header" data-alt="altHead" width="1792" height="592" fetchpriority="high">
         </section>
         <section class="wrap section">
 <div class="app-hero">
     <div class="app-hero-media">
-        <img src="../assets/Personal_best_running/PBR_feat.webp" alt="Personal Best Running hero" data-alt="altHero">
+        <img src="../assets/Personal_best_running/PBR_feat.webp" alt="Personal Best Running hero" data-alt="altHero" width="1069" height="1010" loading="lazy">
     </div>
     <div>
         <div class="eyebrow" data-t="pbrKicker">PERSONAL BEST RUNNING</div>
         <h1 data-t="pbrTitle">Personal Best Running</h1>
         <div class="category" data-t="pbrCategory">iPhone · Apple Watch</div>
         <div class="app-hero-media-mobile">
-            <img src="../assets/Personal_best_running/PBR_feat.webp" alt="Personal Best Running hero" data-alt="altHero">
+            <img src="../assets/Personal_best_running/PBR_feat.webp" alt="Personal Best Running hero" data-alt="altHero" width="1069" height="1010" loading="lazy">
         </div>
         <p data-t="pbrDesc1">Personal Best Running creates tailored training plans from just a few inputs—your goal, current fitness, and available time.</p>
         <p data-t="pbrDesc2">Enter your target race distance and date, get a phase-based plan with weekly progression, detailed workout instructions, VDOT tracking, and automatic calendar sync.</p>
         <p data-t="pbrDesc3">Whether you're preparing for a 10K, half marathon, or marathon, train smarter with science-backed plans that adapt to you.</p>
         <div class="download-row">
-            <a href="https://apps.apple.com/us/app/personal-best-running/id6766059109" target="_blank" rel="noopener"><img class="appStoreBadge" src="../assets/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" data-alt="altBadge" style="width:140px;height:auto;display:block;border-radius:18px"></a>
+            <a href="https://apps.apple.com/us/app/personal-best-running/id6766059109" target="_blank" rel="noopener"><img class="appStoreBadge" src="../assets/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" data-alt="altBadge" width="140" height="47" loading="lazy" style="width:140px;height:auto;display:block;border-radius:18px"></a>
         </div>
     </div>
 </div>
@@ -820,42 +958,42 @@
                 <button class="screenshotbtn prev" onclick="changeStrip(-1)" aria-label="Previous">‹</button>
                 <div class="screenshotstrip" id="screenshotstrip">
                     <figure class="featured" onclick="openLightbox(0)">
-                        <img src="../assets/Personal_best_running/PBR_screenshot_1.webp" alt="Personal Best Running screenshot: " data-alt="altShot" data-alt-cap="pbrCaption1">
+                        <img src="../assets/Personal_best_running/PBR_screenshot_1.webp" alt="Personal Best Running screenshot: " data-alt="altShot" data-alt-cap="pbrCaption1" width="1260" height="2736" loading="lazy">
                         <span class="tap-badge">⤢</span>
                         <figcaption data-t="pbrCaption1">Simple setup: enter a few parameters to calculate your plan</figcaption>
                     </figure>
                     <figure onclick="openLightbox(1)">
-                        <img src="../assets/Personal_best_running/PBR_screenshot_2.webp" alt="Personal Best Running screenshot: " data-alt="altShot" data-alt-cap="pbrCaption2">
+                        <img src="../assets/Personal_best_running/PBR_screenshot_2.webp" alt="Personal Best Running screenshot: " data-alt="altShot" data-alt-cap="pbrCaption2" width="1260" height="2736" loading="lazy">
                         <span class="tap-badge">⤢</span>
                         <figcaption data-t="pbrCaption2">Training plan divided into phases and weeks</figcaption>
                     </figure>
                     <figure onclick="openLightbox(2)">
-                        <img src="../assets/Personal_best_running/PBR_screenshot_3.webp" alt="Personal Best Running screenshot: " data-alt="altShot" data-alt-cap="pbrCaption3">
+                        <img src="../assets/Personal_best_running/PBR_screenshot_3.webp" alt="Personal Best Running screenshot: " data-alt="altShot" data-alt-cap="pbrCaption3" width="1260" height="2736" loading="lazy">
                         <span class="tap-badge">⤢</span>
                         <figcaption data-t="pbrCaption3">Detailed instructions for every workout</figcaption>
                     </figure>
                     <figure onclick="openLightbox(3)">
-                        <img src="../assets/Personal_best_running/PBR_screenshot_4.webp" alt="Personal Best Running screenshot: " data-alt="altShot" data-alt-cap="pbrCaption4">
+                        <img src="../assets/Personal_best_running/PBR_screenshot_4.webp" alt="Personal Best Running screenshot: " data-alt="altShot" data-alt-cap="pbrCaption4" width="1260" height="2736" loading="lazy">
                         <span class="tap-badge">⤢</span>
                         <figcaption data-t="pbrCaption4">Calendar sync with your device</figcaption>
                     </figure>
                     <figure onclick="openLightbox(4)">
-                        <img src="../assets/Personal_best_running/PBR_screenshot_5.webp" alt="Personal Best Running screenshot: " data-alt="altShot" data-alt-cap="pbrCaption5">
+                        <img src="../assets/Personal_best_running/PBR_screenshot_5.webp" alt="Personal Best Running screenshot: " data-alt="altShot" data-alt-cap="pbrCaption5" width="1260" height="2736" loading="lazy">
                         <span class="tap-badge">⤢</span>
                         <figcaption data-t="pbrCaption5">Export your plan to PDF</figcaption>
                     </figure>
                     <figure onclick="openLightbox(5)">
-                        <img src="../assets/Personal_best_running/PBR_screenshot_6.webp" alt="Personal Best Running screenshot: " data-alt="altShot" data-alt-cap="pbrCaption6">
+                        <img src="../assets/Personal_best_running/PBR_screenshot_6.webp" alt="Personal Best Running screenshot: " data-alt="altShot" data-alt-cap="pbrCaption6" width="1260" height="2736" loading="lazy">
                         <span class="tap-badge">⤢</span>
                         <figcaption data-t="pbrCaption6">Target pace for every type of run</figcaption>
                     </figure>
                     <figure onclick="openLightbox(6)">
-                        <img src="../assets/Personal_best_running/PBR_screenshot_7.webp" alt="Personal Best Running screenshot: " data-alt="altShot" data-alt-cap="pbrCaption7">
+                        <img src="../assets/Personal_best_running/PBR_screenshot_7.webp" alt="Personal Best Running screenshot: " data-alt="altShot" data-alt-cap="pbrCaption7" width="1260" height="2736" loading="lazy">
                         <span class="tap-badge">⤢</span>
                         <figcaption data-t="pbrCaption7">VDOT level and race time projections</figcaption>
                     </figure>
                     <figure onclick="openLightbox(7)">
-                        <img src="../assets/Personal_best_running/PBR_screenshot_8.webp" alt="Personal Best Running screenshot: " data-alt="altShot" data-alt-cap="pbrCaption8">
+                        <img src="../assets/Personal_best_running/PBR_screenshot_8.webp" alt="Personal Best Running screenshot: " data-alt="altShot" data-alt-cap="pbrCaption8" width="1260" height="2736" loading="lazy">
                         <span class="tap-badge">⤢</span>
                         <figcaption data-t="pbrCaption8">Detailed technical explanations of the method</figcaption>
                     </figure>
@@ -880,10 +1018,10 @@
                 <p data-t="ucIntro">Science-backed running plans built around your life</p>
             </div>
             <div class="usecases">
-                <div class="usecase"><div class="usecase-head"><img src="../assets/Personal_best_running/Plans.webp" alt="Personalized Plans" class="ico"><h3 data-t="uc1t">Personalized Plans</h3></div><p data-t="uc1d">Training plans tailored to your goal, fitness, and schedule</p></div>
-                <div class="usecase"><div class="usecase-head"><img src="../assets/Personal_best_running/Calendar.webp" alt="Calendar Sync" class="ico"><h3 data-t="uc2t">Calendar Sync</h3></div><p data-t="uc2d">Workouts automatically added to your device calendar</p></div>
-                <div class="usecase"><div class="usecase-head"><img src="../assets/Personal_best_running/Fitness.webp" alt="VDOT Fitness Tracking" class="ico"><h3 data-t="uc3t">VDOT Fitness Tracking</h3></div><p data-t="uc3d">Current fitness level and race time predictions</p></div>
-                <div class="usecase"><div class="usecase-head"><img src="../assets/Personal_best_running/Export.webp" alt="Export PDF &amp; CSV" class="ico"><h3 data-t="uc4t">Export PDF &amp; CSV</h3></div><p data-t="uc4d">Export your training plan as PDF or CSV</p></div>
+                <div class="usecase"><div class="usecase-head"><img src="../assets/Personal_best_running/Plans.webp" alt="Personalized Plans" class="ico" width="700" height="701" loading="lazy"><h3 data-t="uc1t">Personalized Plans</h3></div><p data-t="uc1d">Training plans tailored to your goal, fitness, and schedule</p></div>
+                <div class="usecase"><div class="usecase-head"><img src="../assets/Personal_best_running/Calendar.webp" alt="Calendar Sync" class="ico" width="700" height="699" loading="lazy"><h3 data-t="uc2t">Calendar Sync</h3></div><p data-t="uc2d">Workouts automatically added to your device calendar</p></div>
+                <div class="usecase"><div class="usecase-head"><img src="../assets/Personal_best_running/Fitness.webp" alt="VDOT Fitness Tracking" class="ico" width="700" height="700" loading="lazy"><h3 data-t="uc3t">VDOT Fitness Tracking</h3></div><p data-t="uc3d">Current fitness level and race time predictions</p></div>
+                <div class="usecase"><div class="usecase-head"><img src="../assets/Personal_best_running/Export.webp" alt="Export PDF &amp; CSV" class="ico" width="700" height="700" loading="lazy"><h3 data-t="uc4t">Export PDF &amp; CSV</h3></div><p data-t="uc4d">Export your training plan as PDF or CSV</p></div>
             </div>
         </section>
         <section class="wrap section">
@@ -941,7 +1079,7 @@
                 <h2 data-t="ctaTitle">Ready to run your best?</h2>
                 <p data-t="ctaText">Download Personal Best Running for iPhone and Apple Watch.</p>
                 <div class="download-row">
-                    <a href="https://apps.apple.com/us/app/personal-best-running/id6766059109" target="_blank" rel="noopener"><img class="appStoreBadge" src="../assets/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" data-alt="altBadge" style="width:140px;height:auto;display:block;border-radius:18px"></a>
+                    <a href="https://apps.apple.com/us/app/personal-best-running/id6766059109" target="_blank" rel="noopener"><img class="appStoreBadge" src="../assets/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" data-alt="altBadge" width="140" height="47" loading="lazy" style="width:140px;height:auto;display:block;border-radius:18px"></a>
                 </div>
             </div>
         </section>
@@ -967,30 +1105,6 @@
         };
         // Replaces {minIOS}, {workouts} ... inside translated strings
         const fill = str => str.replace(/\{(\w+)\}/g, (m, k) => APP_FACTS[k] ?? m);
-
-        // SoftwareApplication structured data, built from APP_FACTS so nothing is duplicated.
-        (function () {
-            const abs = p => new URL(p, location.href).href;
-            const ld = {
-                "@context": "https://schema.org",
-                "@type": "SoftwareApplication",
-                name: "Personal Best Running",
-                description: "Tailored running training plans for iPhone and Apple Watch. Phase-based plans, VDOT tracking, calendar sync, and detailed workout instructions.",
-                applicationCategory: "HealthFitnessApplication",
-                operatingSystem: "iOS " + APP_FACTS.minIOS + " or later",
-                url: "https://apps.apple.com/us/app/personal-best-running/id6766059109",
-                downloadUrl: "https://apps.apple.com/us/app/personal-best-running/id6766059109",
-                image: abs("../assets/Personal_best_running/PBR_icon.webp"),
-                screenshot: [1, 2, 3, 4, 5, 6, 7, 8].map(n => abs("../assets/Personal_best_running/PBR_screenshot_" + n + ".webp")),
-                inLanguage: APP_FACTS.languages.map(l => l.code),
-                author: { "@type": "Organization", name: "FoiaSoft" },
-                offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
-            };
-            const tag = document.createElement("script");
-            tag.type = "application/ld+json";
-            tag.textContent = JSON.stringify(ld);
-            document.head.appendChild(tag);
-        })();
 
         const T = {
             en: { navApps: "Apps", navAbout: "About", navContact: "Contact",                             pbrKicker: "PERSONAL BEST RUNNING", pbrTitle: "Personal Best Running", pbrCategory: "iPhone · Apple Watch", pbrDesc1: "Personal Best Running creates tailored training plans from just a few inputs—your goal, current fitness, and available time.", pbrDesc2: "Enter your target race distance and date, get a phase-based plan with weekly progression, detailed workout instructions, VDOT tracking, and automatic calendar sync.", pbrDesc3: "Whether you're preparing for a 10K, half marathon, or marathon, train smarter with science-backed plans that adapt to you.",             pbrScreenshots: "See Personal Best Running in action", 
@@ -1040,7 +1154,6 @@
             img.alt = fill(t[img.dataset.alt] || '') + cap;
           });
           renderFacts();
-          updateFaqSchema(x);
         }
         const btn = document.getElementById('lang');
         if (btn) btn.onclick = () => {
@@ -1063,62 +1176,6 @@
           }
         }
 
-        function updateFaqSchema(currentLang) {
-            const stripHtml = (s) => String(s ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
-            const schema = {
-                "@context": "https://schema.org",
-                "@type": "FAQPage",
-                "mainEntity": [
-                    {
-                        "@type": "Question",
-                        "name": T[currentLang].faqQ1,
-                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA1) }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": T[currentLang].faqQ2,
-                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA2) }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": T[currentLang].faqQ3,
-                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA3) }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": T[currentLang].faqQ4,
-                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA4) }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": T[currentLang].faqQ5,
-                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA5) }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": T[currentLang].faqQ6,
-                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA6) }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": T[currentLang].faqQ7,
-                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA7) }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": T[currentLang].faqQ8,
-                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA8) }
-                    },
-                    {
-                        "@type": "Question",
-                        "name": T[currentLang].faqQ9,
-                        "acceptedAnswer": { "@type": "Answer", "text": stripHtml(T[currentLang].faqA9) }
-                    }
-                ]
-            };
-            const el = document.getElementById('faq-schema');
-            if (el) el.textContent = JSON.stringify(schema, null, 2);
-        }
 
         setLang(lang);
 
