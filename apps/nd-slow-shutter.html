@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ND Slow Shutter — FoiaSoft</title>
-    <meta name="description" content="Calculate the perfect shutter speed when using Neutral Density (ND) filters—focus on creativity, not math.">
+    <title>ND Slow Shutter – ND Filter Exposure Calculator for iPhone</title>
+    <meta name="description" content="ND filter exposure calculator for iPhone and Apple Watch. Calculate shutter speed with Neutral Density filters to shoot long exposures in bright light.">
     <link rel="canonical" href="https://foiasoft.eu/apps/nd-slow-shutter.html">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
 
@@ -15,15 +15,15 @@
     <!-- Open Graph / Twitter. Crawlers don't run JS, so these stay static and English. -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="FoiaSoft">
-    <meta property="og:title" content="ND Slow Shutter — FoiaSoft">
-    <meta property="og:description" content="Calculate the perfect shutter speed when using Neutral Density (ND) filters—focus on creativity, not math.">
+    <meta property="og:title" content="ND Slow Shutter – ND Filter Exposure Calculator for iPhone">
+    <meta property="og:description" content="ND filter exposure calculator for iPhone and Apple Watch. Calculate shutter speed with Neutral Density filters to shoot long exposures in bright light.">
     <meta property="og:url" content="https://foiasoft.eu/apps/nd-slow-shutter.html">
     <meta property="og:image" content="https://foiasoft.eu/assets/ND_slow_shutter/NDSS_head.webp">
     <meta property="og:image:alt" content="ND Slow Shutter header">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="it_IT">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="ND Slow Shutter — FoiaSoft">
+    <meta name="twitter:title" content="ND Slow Shutter – ND Filter Exposure Calculator for iPhone">
     <meta name="twitter:description" content="Calculate the perfect shutter speed when using Neutral Density (ND) filters—focus on creativity, not math.">
     <meta name="twitter:image" content="https://foiasoft.eu/assets/ND_slow_shutter/NDSS_head.webp">
     <style>
@@ -1034,12 +1034,6 @@
           });
           renderFacts();
           updateFaqSchema(x);
-          document.querySelectorAll('a[href]').forEach(a => {
-            const h = a.getAttribute('href');
-            if (!h || h.startsWith('http') || h.startsWith('mailto:') || h.startsWith('#')) return;
-            let clean = h.replace(/[?&]lang=[^&]*/g, '').replace(/[?&]$/, '');
-            a.setAttribute('href', clean + (clean.includes('?') ? '&' : '?') + 'lang=' + x);
-          });
         }
         const btn = document.getElementById('lang');
         if (btn) btn.onclick = () => {

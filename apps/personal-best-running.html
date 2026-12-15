@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Personal Best Running — FoiaSoft</title>
-    <meta name="description" content="Tailored running training plans for iPhone and Apple Watch. Phase-based plans, VDOT tracking, calendar sync, and detailed workout instructions.">
+    <title>Personal Best Running – VDOT Training Plans for iPhone</title>
+    <meta name="description" content="VDOT-based running training plans for iPhone and Apple Watch. Get phase-based workout plans, pace targets, and calendar sync tailored to your fitness level.">
     <link rel="canonical" href="https://foiasoft.eu/apps/personal-best-running.html">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
 
@@ -15,15 +15,15 @@
     <!-- Open Graph / Twitter. Crawlers don't run JS, so these stay static and English. -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="FoiaSoft">
-    <meta property="og:title" content="Personal Best Running — FoiaSoft">
-    <meta property="og:description" content="Tailored running training plans for iPhone and Apple Watch.">
+    <meta property="og:title" content="Personal Best Running – VDOT Training Plans for iPhone">
+    <meta property="og:description" content="VDOT-based running training plans for iPhone and Apple Watch. Get phase-based workout plans, pace targets, and calendar sync tailored to your fitness level.">
     <meta property="og:url" content="https://foiasoft.eu/apps/personal-best-running.html">
     <meta property="og:image" content="https://foiasoft.eu/assets/Personal_best_running/PBR_head.webp">
     <meta property="og:image:alt" content="Personal Best Running header">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="it_IT">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Personal Best Running — FoiaSoft">
+    <meta name="twitter:title" content="Personal Best Running – VDOT Training Plans for iPhone">
     <meta name="twitter:description" content="Tailored running training plans for iPhone and Apple Watch.">
     <meta name="twitter:image" content="https://foiasoft.eu/assets/Personal_best_running/PBR_head.webp">
     <style>
@@ -959,7 +959,7 @@
             languages: [
                 { code: "en", name: "English" },
                 { code: "it", name: "Italiano" },
-                { code: "jp", name: "日本語" },
+                { code: "ja", name: "日本語" },
                 { code: "de", name: "Deutsch" },
                 { code: "fr", name: "Français" },
                 { code: "es", name: "Español" }
@@ -1041,12 +1041,6 @@
           });
           renderFacts();
           updateFaqSchema(x);
-          document.querySelectorAll('a[href]').forEach(a => {
-            const h = a.getAttribute('href');
-            if (!h || h.startsWith('http') || h.startsWith('mailto:') || h.startsWith('#')) return;
-            let clean = h.replace(/[?&]lang=[^&]*/g, '').replace(/[?&]$/, '');
-            a.setAttribute('href', clean + (clean.includes('?') ? '&' : '?') + 'lang=' + x);
-          });
         }
         const btn = document.getElementById('lang');
         if (btn) btn.onclick = () => {
