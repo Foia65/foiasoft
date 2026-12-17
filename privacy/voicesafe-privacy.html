@@ -50,11 +50,11 @@
     <div class="lang-wrap">
         <label for="privLang" data-t="privLangLabel">Language:</label>
         <select id="privLang">
-            <option value="en">English</option>
-            <option value="it">Italiano</option>
-            <option value="fr">Français</option>
             <option value="de">Deutsch</option>
+            <option value="en">English</option>
             <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="it">Italiano</option>
         </select>
     </div>
 </header>
@@ -149,11 +149,11 @@
     <script>
         const APP_FACTS = {
             languages: [
-                { code: "en", name: "English" },
-                { code: "it", name: "Italiano" },
-                { code: "fr", name: "Français" },
                 { code: "de", name: "Deutsch" },
-                { code: "es", name: "Español" }
+                { code: "en", name: "English" },
+                { code: "es", name: "Español" },
+                { code: "fr", name: "Français" },
+                { code: "it", name: "Italiano" }
             ]
         };
         const fill = str => str.replace(/\{(\w+)\}/g, (m, k) => APP_FACTS[k] ?? m);
