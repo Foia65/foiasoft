@@ -671,6 +671,14 @@
             color: #788496;
             font-size: .9rem
         }
+        footer.footer-links { justify-content: center; flex-wrap: wrap; gap: 6px 14px }
+        footer.footer-links a {
+            color: inherit;
+            text-decoration: underline;
+            text-decoration-color: rgba(120, 132, 150, .5);
+            text-underline-offset: 3px;
+        }
+        footer.footer-links a:hover { color: var(--blue); text-decoration-color: currentColor }
 
         @media(max-width:850px) {
             nav .links {
@@ -1011,8 +1019,7 @@
         </section>
     <div id="shared-sections"></div>
     </main>
-    <footer class="wrap"><span style="margin-top: 0; margin-right: auto; margin-bottom: 0; margin-left: auto;">© 2026 FoiaSoft</span>
-    </footer>
+    <footer class="wrap footer-links"><span>© 2026 FoiaSoft</span><span aria-hidden="true">·</span><a href="/privacy/health-to-go-privacy.html">Privacy Policy</a></footer>
     <script src="../includes/i18n-about-contact.js"></script>
     <script>
         // ---- Single source of truth: edit here when the app changes ----
