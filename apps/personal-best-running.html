@@ -385,7 +385,7 @@
             margin: 0;
             flex: 0 0 auto;
             width: min(360px, 94vw);
-            aspect-ratio: 3 / 4;
+            aspect-ratio: 1260 / 2736;
             scroll-snap-align: center;
             border-radius: 20px;
             overflow: hidden;
@@ -413,7 +413,7 @@
         .screenshotstrip img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             display: block
         }
 
@@ -784,7 +784,8 @@
             }
 
             .screenshotbtn {
-                display: none
+                display: grid;
+                opacity: .6
             }
 
             .screenshotstrip {
