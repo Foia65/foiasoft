@@ -722,6 +722,14 @@
             color: #788496;
             font-size: .9rem
         }
+        footer.footer-links { justify-content: center; flex-wrap: wrap; gap: 6px 14px }
+        footer.footer-links a {
+            color: inherit;
+            text-decoration: underline;
+            text-decoration-color: rgba(120, 132, 150, .5);
+            text-underline-offset: 3px;
+        }
+        footer.footer-links a:hover { color: var(--blue); text-decoration-color: currentColor }
 
         @media(max-width:850px) {
             nav .links {
@@ -1085,8 +1093,11 @@
         </section>
     <div id="shared-sections"></div>
     </main>
-    <footer class="wrap"><span style="margin-top: 0; margin-right: auto; margin-bottom: 0; margin-left: auto;">© 2026 FoiaSoft</span>
-    </footer>
+    <footer class="wrap footer-links">
+    <span>© 2026 FoiaSoft</span>
+    <span aria-hidden="true">·</span>
+    <a href="/privacy/personal-best-running-privacy.html">Privacy Policy</a>
+</footer>
     <script src="../includes/i18n-about-contact.js"></script>
     <script>
         // ---- Single source of truth: edit here when the app changes ----
@@ -1095,12 +1106,12 @@
             workouts: 8,
             // Native names, in the order shown on the page
             languages: [
-                { code: "en", name: "English" },
-                { code: "it", name: "Italiano" },
-                { code: "ja", name: "日本語" },
                 { code: "de", name: "Deutsch" },
+                { code: "en", name: "English" },
+                { code: "es", name: "Español" },
                 { code: "fr", name: "Français" },
-                { code: "es", name: "Español" }
+                { code: "it", name: "Italiano" },
+                { code: "ja", name: "日本語" }
             ]
         };
         // Replaces {minIOS}, {workouts} ... inside translated strings
