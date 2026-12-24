@@ -1,4 +1,3 @@
 User-agent: *
-Disallow: /*?lang=
 
 Sitemap: https://foiasoft.eu/sitemap.xml
